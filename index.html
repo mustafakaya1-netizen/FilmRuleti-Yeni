@@ -2479,7 +2479,7 @@ function renderMovieListInto(containerId, indices, isWatchlistView) {
 }
 
 /* ==================== MOVIE DETAIL MODAL ==================== */
-async function updateWatchSearchLink(m) {
+function updateWatchSearchLink(m) {
   const searchBtn = document.getElementById('m-search-btn');
   if (!searchBtn || !m) return;
   const yearPart = m[1] ? ' ' + m[1] : '';
@@ -2488,7 +2488,7 @@ async function updateWatchSearchLink(m) {
   searchBtn.textContent = t('searchWatchLink');
 }
 
-function openModal(movieIdx) {
+async function openModal(movieIdx) {
   activeMovieIdx = movieIdx;
   const m = MOVIES[movieIdx];
   const genresList = getGenres();
