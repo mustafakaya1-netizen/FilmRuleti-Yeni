@@ -1695,26 +1695,63 @@ function clearReelTimers() {
 }
 
 let isHandlingPopState = false;
+let navStack = [{ type: 'view', view: 'home' }];
+let navSeq = 0;
+
+function pushNavEntry(entry) {
+  navStack.push(entry);
+  navSeq++;
+  try {
+    history.pushState({ navDepth: navStack.length, navSeq }, '', '#s' + navSeq);
+  } catch (e) {}
+}
+
+function popNavState() {
+  if (navStack.length <= 1) return false;
+  const popped = navStack.pop();
+
+  if (popped.type === 'modal') {
+    const el = document.getElementById(popped.modalId);
+    if (el) el.classList.remove('open');
+    return true;
+  }
+
+  if (popped.type === 'roulette-movies') {
+    clearReelTimers();
+    document.getElementById('roulette-movie-stage').style.display = 'none';
+    document.getElementById('roulette-genre-stage').style.display = 'flex';
+    return true;
+  }
+
+  if (popped.type === 'view') {
+    const prev = navStack[navStack.length - 1];
+    const targetView = (prev && prev.type === 'view') ? prev.view : 'home';
+    renderViewOnly(targetView);
+    return true;
+  }
+
+  return true;
+}
 
 function openModalWithHistory(id) {
   const el = document.getElementById(id);
   if (!el || el.classList.contains('open')) return;
   el.classList.add('open');
-  try {
-    history.pushState({ appState: 'modal', modalId: id }, '');
-  } catch (e) {}
+  pushNavEntry({ type: 'modal', modalId: id });
 }
 
 function closeModalWithHistory(id) {
   const el = document.getElementById(id);
   if (!el || !el.classList.contains('open')) return;
   el.classList.remove('open');
-  if (!isHandlingPopState && history.state && history.state.appState === 'modal' && history.state.modalId === id) {
+  const top = navStack[navStack.length - 1];
+  if (!isHandlingPopState && top && top.type === 'modal' && top.modalId === id) {
+    navStack.pop();
     try { history.back(); } catch (e) {}
   }
 }
 
-function switchView(viewName, fromPopState = false) {
+function renderViewOnly(viewName) {
   clearReelTimers();
   activeView = viewName;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1731,47 +1768,59 @@ function switchView(viewName, fromPopState = false) {
   } else if (viewName === 'facts') {
     document.getElementById('view-facts').classList.add('active');
   }
-
-  if (!fromPopState && viewName !== 'home') {
-    try {
-      if (!history.state || history.state.appState !== 'view') {
-        history.pushState({ appState: 'view', view: viewName }, '');
-      } else {
-        history.replaceState({ appState: 'view', view: viewName }, '');
-      }
-    } catch (e) {}
-  }
-
   updateFilterUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function switchView(viewName, fromPopState = false) {
+  if (!fromPopState && viewName !== activeView) {
+    if (viewName === 'home') {
+      navStack = [{ type: 'view', view: 'home' }];
+    } else {
+      pushNavEntry({ type: 'view', view: viewName });
+    }
+  }
+  renderViewOnly(viewName);
+}
+
 function goHome() {
   if (activeView === 'home') return;
-  if (history.state && history.state.appState === 'view') {
-    try {
-      history.back();
-      return;
-    } catch (e) {}
+  // Close any open modals first
+  document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  const stepsBack = navStack.length - 1;
+  navStack = [{ type: 'view', view: 'home' }];
+  renderViewOnly('home');
+  if (stepsBack > 0) {
+    isHandlingPopState = true;
+    try { history.go(-stepsBack); } catch (e) {}
+    setTimeout(() => { isHandlingPopState = false; }, 120);
   }
-  switchView('home', true);
 }
 
 window.addEventListener('popstate', () => {
+  if (isHandlingPopState) return;
   isHandlingPopState = true;
-  const modalOrder = ['list-picker-modal', 'new-list-modal', 'filter-modal', 'modal'];
-  for (const mid of modalOrder) {
-    const el = document.getElementById(mid);
-    if (el && el.classList.contains('open')) {
-      el.classList.remove('open');
-      isHandlingPopState = false;
-      return;
+  popNavState();
+  setTimeout(() => { isHandlingPopState = false; }, 30);
+});
+
+// Native Capacitor Android Back Button support (if @capacitor/app is installed)
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (capApp && typeof capApp.addListener === 'function') {
+      capApp.addListener('backButton', () => {
+        if (navStack.length > 1) {
+          isHandlingPopState = true;
+          popNavState();
+          try { history.back(); } catch (e) {}
+          setTimeout(() => { isHandlingPopState = false; }, 60);
+        } else if (typeof capApp.exitApp === 'function') {
+          capApp.exitApp();
+        }
+      });
     }
-  }
-  if (activeView !== 'home') {
-    switchView('home', true);
-  }
-  isHandlingPopState = false;
+  } catch (e) {}
 });
 
 /* ==================== FILTERS ==================== */
@@ -1933,6 +1982,13 @@ function openRandomMode() {
 
 function backToGenreWheel() {
   clearReelTimers();
+  const top = navStack[navStack.length - 1];
+  if (top && top.type === 'roulette-movies') {
+    navStack.pop();
+    isHandlingPopState = true;
+    try { history.back(); } catch (e) {}
+    setTimeout(() => { isHandlingPopState = false; }, 60);
+  }
   document.getElementById('roulette-genre-stage').style.display = 'flex';
   document.getElementById('roulette-movie-stage').style.display = 'none';
   spinGenreWheel();
@@ -1981,6 +2037,10 @@ function spinGenreWheel() {
 
 function startMovieReel() {
   clearReelTimers();
+  const top = navStack[navStack.length - 1];
+  if (!top || top.type !== 'roulette-movies') {
+    pushNavEntry({ type: 'roulette-movies' });
+  }
   document.getElementById('roulette-genre-stage').style.display = 'none';
   document.getElementById('roulette-movie-stage').style.display = 'flex';
   document.getElementById('reel-genre-name').textContent = getGenres()[rouletteGenreIdx];
@@ -2693,7 +2753,7 @@ document.getElementById('new-list-name-input').addEventListener('keydown', e => 
   if (e.key === 'Enter') saveNewListFromModal();
 });
 
-try { history.replaceState({ appState: 'home' }, ''); } catch (e) {}
+try { history.replaceState({ navDepth: 1, navSeq: 0 }, '', '#home'); } catch (e) {}
 updateWatchlistBadge();
 applyLanguageUI();
 </script>
