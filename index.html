@@ -2479,16 +2479,22 @@ function renderMovieListInto(containerId, indices, isWatchlistView) {
 }
 
 /* ==================== MOVIE DETAIL MODAL ==================== */
-async function openModal(movieIdx) {
+async function updateWatchSearchLink(m) {
+  const searchBtn = document.getElementById('m-search-btn');
+  if (!searchBtn || !m) return;
+  const yearPart = m[1] ? ' ' + m[1] : '';
+  const suffix = lang === 'en' ? ' movie watch' : ' film izle';
+  searchBtn.href = 'https://www.google.com/search?q=' + encodeURIComponent(m[0] + yearPart + suffix);
+  searchBtn.textContent = t('searchWatchLink');
+}
+
+function openModal(movieIdx) {
   activeMovieIdx = movieIdx;
   const m = MOVIES[movieIdx];
   const genresList = getGenres();
 
   document.getElementById('m-title').textContent = m[0];
-  const searchBtn = document.getElementById('m-search-btn');
-  const searchSuffix = lang === 'en' ? ' watch' : ' izle';
-  searchBtn.href = 'https://www.google.com/search?q=' + encodeURIComponent(m[0] + searchSuffix);
-  searchBtn.textContent = t('searchWatchLink');
+  updateWatchSearchLink(m);
   const mPoster = document.getElementById('m-poster');
   mPoster.dataset.movieIdx = String(movieIdx);
   loadPosterInto(mPoster, movieIdx);
@@ -2718,6 +2724,7 @@ function applyLanguageUI() {
   document.getElementById('btn-fact-next').textContent = t('factNext');
   document.getElementById('f-open-btn').textContent = t('factViewMovie');
   document.getElementById('m-search-btn').textContent = t('searchWatchLink');
+  if (activeMovieIdx !== null && MOVIES[activeMovieIdx]) updateWatchSearchLink(MOVIES[activeMovieIdx]);
   if (activeView === 'facts') renderCurrentFact();
 
   updateFilterUI();
