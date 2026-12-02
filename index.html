@@ -756,6 +756,16 @@
     cursor: pointer;
   }
   .secondary-btn:active { transform: scale(0.98); }
+  .watch-search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--accent-light);
+  }
   .danger-link {
     border: none;
     background: none;
@@ -1205,6 +1215,7 @@
     <div class="info-line" id="m-director"></div>
     <div class="info-line" id="m-cast"></div>
     <p class="overview" id="m-overview"></p>
+    <a class="secondary-btn watch-search-btn" id="m-search-btn" href="#" target="_blank" rel="noopener noreferrer">🔍 İzleme Linki Ara</a>
     <button class="action-btn" id="m-watch-btn" onclick="openListPickerModal()">İzleme Listesine Ekle</button>
   </div>
 </div>
@@ -1313,6 +1324,7 @@ const I18N = {
     factPrev: '← Önceki',
     factNext: 'Sonraki →',
     factViewMovie: '🎬 Filmi Gör',
+    searchWatchLink: '🔍 İzleme Linki Ara',
     factCats: ['🎬 Doğaçlama', '🎥 Set Arkası', '✨ Küçük Detay', '🎭 Oyuncu', '🏆 Rekor & Tarih']
   },
   en: {
@@ -1370,6 +1382,7 @@ const I18N = {
     factPrev: '← Previous',
     factNext: 'Next →',
     factViewMovie: '🎬 View Movie',
+    searchWatchLink: '🔍 Search Watch Link',
     factCats: ['🎬 Improvised', '🎥 Behind the Scenes', '✨ Hidden Detail', '🎭 Actor', '🏆 Record & History']
   }
 };
@@ -2472,6 +2485,10 @@ async function openModal(movieIdx) {
   const genresList = getGenres();
 
   document.getElementById('m-title').textContent = m[0];
+  const searchBtn = document.getElementById('m-search-btn');
+  const searchSuffix = lang === 'en' ? ' watch' : ' izle';
+  searchBtn.href = 'https://www.google.com/search?q=' + encodeURIComponent(m[0] + searchSuffix);
+  searchBtn.textContent = t('searchWatchLink');
   const mPoster = document.getElementById('m-poster');
   mPoster.dataset.movieIdx = String(movieIdx);
   loadPosterInto(mPoster, movieIdx);
@@ -2700,6 +2717,7 @@ function applyLanguageUI() {
   document.getElementById('btn-fact-prev').textContent = t('factPrev');
   document.getElementById('btn-fact-next').textContent = t('factNext');
   document.getElementById('f-open-btn').textContent = t('factViewMovie');
+  document.getElementById('m-search-btn').textContent = t('searchWatchLink');
   if (activeView === 'facts') renderCurrentFact();
 
   updateFilterUI();
