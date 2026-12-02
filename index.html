@@ -303,7 +303,7 @@
   }
 
 
-  .btn-home-quiz {
+  .btn-home-facts {
     width: 100%;
     max-width: 310px;
     border: 1px solid rgba(16, 185, 129, 0.45);
@@ -321,207 +321,111 @@
     box-shadow: 0 8px 20px rgba(16, 185, 129, 0.14);
     transition: transform 0.12s, border-color 0.15s, background 0.15s;
   }
-  .btn-home-quiz:active {
+  .btn-home-facts:active {
     transform: scale(0.97);
     border-color: var(--green);
   }
-  .btn-home-quiz .quiz-icon {
+  .btn-home-facts .facts-icon {
     font-size: 20px;
     line-height: 1;
   }
 
-  /* Quiz Screen */
-  .quiz-stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .quiz-stat {
+  /* Interesting Facts Screen */
+  .fact-card {
     background: var(--card);
     border: 1px solid #262c3b;
-    border-radius: 12px;
-    padding: 8px 6px;
-    text-align: center;
-  }
-  .quiz-stat-val {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--accent-light);
-  }
-  .quiz-stat-lbl {
-    font-size: 10.5px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .quiz-progress-wrap {
-    height: 7px;
-    background: var(--surface);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .quiz-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent), var(--green));
-    transition: width 0.3s ease;
-  }
-  .quiz-card {
-    background: var(--card);
-    border: 1px solid #262c3b;
-    border-radius: 20px;
-    padding: 18px 16px;
+    border-radius: 22px;
+    padding: 20px 18px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    animation: fadeIn 0.22s ease;
   }
-  .quiz-cat-badge {
+  .fact-top-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fact-cat-badge {
     background: rgba(245, 158, 11, 0.15);
     border: 1px solid rgba(245, 158, 11, 0.4);
     color: var(--accent-light);
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
   }
-  .quiz-poster {
-    width: 124px;
-    height: 184px;
-    border-radius: 14px;
+  .fact-counter {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .fact-poster {
+    width: 156px;
+    height: 232px;
+    border-radius: 16px;
     background: var(--surface);
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+    color: var(--muted);
+    font-size: 40px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
   }
-  .quiz-poster img {
+  .fact-poster img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
-  .quiz-question {
+  .fact-movie-head {
+    text-align: center;
+  }
+  .fact-movie-title {
     margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.4;
-    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
     color: var(--text);
+    line-height: 1.25;
   }
-  .quiz-quote {
-    background: var(--surface);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 10px 12px;
+  .fact-movie-year {
     font-size: 13px;
-    line-height: 1.5;
-    color: #d1d5db;
-    width: 100%;
-  }
-  .quiz-options {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .quiz-opt-btn {
-    width: 100%;
-    border: 1.5px solid #2e3444;
-    background: var(--surface);
-    color: var(--text);
-    padding: 13px 14px;
-    border-radius: 13px;
-    font-size: 14.5px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: transform 0.1s, border-color 0.15s, background 0.15s;
-  }
-  .quiz-opt-btn:active:not(:disabled) { transform: scale(0.98); }
-  .quiz-opt-btn:disabled { cursor: default; }
-  .quiz-opt-key {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    background: #161922;
     color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    margin-top: 3px;
   }
-  .quiz-opt-btn.correct {
-    border-color: var(--green);
-    background: rgba(16, 185, 129, 0.2);
-    color: #ecfdf5;
-  }
-  .quiz-opt-btn.correct .quiz-opt-key {
-    background: var(--green);
-    color: #052e1e;
-  }
-  .quiz-opt-btn.wrong {
-    border-color: var(--red);
-    background: rgba(239, 68, 68, 0.2);
-    color: #fef2f2;
-  }
-  .quiz-opt-btn.wrong .quiz-opt-key {
-    background: var(--red);
-    color: #fff;
-  }
-  .quiz-feedback {
-    width: 100%;
-    border-radius: 12px;
-    padding: 11px 13px;
-    font-size: 13.5px;
-    line-height: 1.45;
-    font-weight: 600;
-    display: none;
-  }
-  .quiz-feedback.ok {
-    display: block;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #6ee7b7;
-  }
-  .quiz-feedback.err {
-    display: block;
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5;
-  }
-  .quiz-result-card {
-    background: var(--card);
-    border: 1px solid #262c3b;
-    border-radius: 22px;
-    padding: 26px 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
+  .fact-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+    color: #e5e7eb;
     text-align: center;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 14px 15px;
+    width: 100%;
   }
-  .quiz-trophy { font-size: 54px; line-height: 1; }
-  .quiz-rank-pill {
-    background: rgba(245, 158, 11, 0.16);
-    border: 1.5px solid var(--accent);
+  .fact-open-movie-btn {
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
     color: var(--accent-light);
-    padding: 6px 18px;
+    padding: 8px 16px;
     border-radius: 999px;
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
   }
-  .quiz-final-score {
-    font-size: 36px;
-    font-weight: 900;
-    color: var(--text);
-    line-height: 1;
+  .fact-open-movie-btn:active { transform: scale(0.96); }
+  .fact-nav-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   /* Sub-screen top bar */
@@ -1180,9 +1084,9 @@
         </button>
       </div>
 
-      <button class="btn-home-quiz" onclick="openQuizMode()">
-        <span class="quiz-icon">🏆</span>
-        <span id="lbl-tab-quiz">Bilgi Yarışması</span>
+      <button class="btn-home-facts" onclick="openFactsMode()">
+        <span class="facts-icon">💡</span>
+        <span id="lbl-tab-facts">Enteresan Bilgiler</span>
       </button>
 
       <button class="btn-home-filter" id="btn-filter" onclick="openFilterModal()">
@@ -1254,55 +1158,30 @@
     <div class="movie-list" id="wl-movie-list"></div>
   </div>
 
-  <!-- VIEW 5: QUIZ GAME SCREEN -->
-  <div class="view" id="view-quiz">
+  <!-- VIEW 5: INTERESTING FACTS SCREEN -->
+  <div class="view" id="view-facts">
     <div class="screen-bar">
       <button class="back-btn" onclick="goHome()">← <span class="lbl-back">Ana Ekran</span></button>
-      <span class="screen-title" id="lbl-quiz-title">Bilgi Yarışması</span>
+      <span class="screen-title" id="lbl-facts-title">Enteresan Bilgiler</span>
     </div>
 
-    <div class="quiz-stats-bar">
-      <div class="quiz-stat">
-        <div class="quiz-stat-val" id="q-st-num">1/10</div>
-        <div class="quiz-stat-lbl" id="lbl-q-num">Soru</div>
+    <div class="fact-card" id="fact-card">
+      <div class="fact-top-row">
+        <span class="fact-cat-badge" id="f-cat"></span>
+        <span class="fact-counter" id="f-counter">1 / 80</span>
       </div>
-      <div class="quiz-stat">
-        <div class="quiz-stat-val" id="q-st-score">0</div>
-        <div class="quiz-stat-lbl" id="lbl-q-score">Puan</div>
+      <div class="fact-poster" id="f-poster" onclick="openCurrentFactMovie()">🎬</div>
+      <div class="fact-movie-head">
+        <h2 class="fact-movie-title" id="f-title"></h2>
+        <div class="fact-movie-year" id="f-year"></div>
       </div>
-      <div class="quiz-stat">
-        <div class="quiz-stat-val" id="q-st-streak">🔥 0</div>
-        <div class="quiz-stat-lbl" id="lbl-q-streak">Seri</div>
-      </div>
-      <div class="quiz-stat">
-        <div class="quiz-stat-val" id="q-st-best">0</div>
-        <div class="quiz-stat-lbl" id="lbl-q-best">Rekor</div>
-      </div>
+      <p class="fact-text" id="f-text"></p>
+      <button class="fact-open-movie-btn" id="f-open-btn" onclick="openCurrentFactMovie()" style="display:none;">🎬 Filmi Gör</button>
     </div>
 
-    <div class="quiz-progress-wrap">
-      <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
-    </div>
-
-    <div class="quiz-card" id="quiz-play-card">
-      <div class="quiz-cat-badge" id="q-cat-badge"></div>
-      <div class="quiz-poster" id="q-poster" style="display:none;"></div>
-      <p class="quiz-question" id="q-text"></p>
-      <div class="quiz-quote" id="q-quote" style="display:none;"></div>
-      <div class="quiz-options" id="q-options"></div>
-      <div class="quiz-feedback" id="q-feedback"></div>
-      <button class="action-btn" id="q-next-btn" onclick="nextQuizQuestion()" style="display:none;">Sonraki Soru →</button>
-    </div>
-
-    <div class="quiz-result-card" id="quiz-result-card" style="display:none;">
-      <div class="quiz-trophy" id="q-res-trophy">🏆</div>
-      <div class="quiz-rank-pill" id="q-res-rank"></div>
-      <div class="quiz-final-score" id="q-res-score">0</div>
-      <p class="sub" id="q-res-summary" style="margin:0;color:var(--muted);font-size:14px;"></p>
-      <div class="roulette-btn-row" style="margin-top:6px;">
-        <button class="secondary-btn" onclick="goHome()"><span class="lbl-back">Ana Ekran</span></button>
-        <button class="action-btn" id="btn-quiz-replay" onclick="startQuizGame()">Tekrar Oyna</button>
-      </div>
+    <div class="fact-nav-row">
+      <button class="secondary-btn" id="btn-fact-prev" onclick="prevFact()">← Önceki</button>
+      <button class="action-btn" id="btn-fact-next" onclick="nextFact()">Sonraki →</button>
     </div>
   </div>
 </div>
@@ -1429,24 +1308,12 @@ const I18N = {
     apply: 'Uygula',
     clear: 'Temizle',
     filterPrefix: 'Filtre:',
-    tabQuiz: 'Bilgi Yarışması',
-    quizTitle: 'Sinema Bilgi Yarışması',
-    qNum: 'Soru',
-    qScore: 'Puan',
-    qStreak: 'Seri',
-    qBest: 'Rekor',
-    qNext: 'Sonraki Soru →',
-    qFinish: 'Sonucu Gör →',
-    qReplay: 'Tekrar Oyna',
-    qCatDirector: '🎬 Yönetmen',
-    qCatActorMovie: '🌟 Oyuncu & Film',
-    qCatMovieActor: '🎭 Kadro',
-    qCatRating: '⭐ IMDb Düellosu',
-    qCatYear: '📅 Vizyon Yılı',
-    qCatPoster: '🖼️ Afişten Bil',
-    qCorrect: 'Doğru!',
-    qWrong: 'Yanlış! Doğru cevap:',
-    qRanks: ['Patlamış Mısır Çaylağı', 'Hafta Sonu İzleyicisi', 'Sinefil', 'Oscar Jürisi', 'Sinema Efsanesi']
+    tabFacts: 'Enteresan Bilgiler',
+    factsTitle: 'Enteresan Bilgiler',
+    factPrev: '← Önceki',
+    factNext: 'Sonraki →',
+    factViewMovie: '🎬 Filmi Gör',
+    factCats: ['🎬 Doğaçlama', '🎥 Set Arkası', '✨ Küçük Detay', '🎭 Oyuncu', '🏆 Rekor & Tarih']
   },
   en: {
     langToggle: 'TR',
@@ -1498,24 +1365,12 @@ const I18N = {
     apply: 'Apply',
     clear: 'Clear',
     filterPrefix: 'Filter:',
-    tabQuiz: 'Movie Trivia',
-    quizTitle: 'Movie Trivia Quiz',
-    qNum: 'Question',
-    qScore: 'Score',
-    qStreak: 'Streak',
-    qBest: 'Best',
-    qNext: 'Next Question →',
-    qFinish: 'See Results →',
-    qReplay: 'Play Again',
-    qCatDirector: '🎬 Director',
-    qCatActorMovie: '🌟 Actor & Movie',
-    qCatMovieActor: '🎭 Cast',
-    qCatRating: '⭐ IMDb Duel',
-    qCatYear: '📅 Release Year',
-    qCatPoster: '🖼️ Guess the Poster',
-    qCorrect: 'Correct!',
-    qWrong: 'Wrong! Correct answer:',
-    qRanks: ['Popcorn Rookie', 'Casual Viewer', 'Cinephile', 'Oscar Judge', 'Cinema Legend']
+    tabFacts: 'Fun Facts',
+    factsTitle: 'Fun Movie Facts',
+    factPrev: '← Previous',
+    factNext: 'Next →',
+    factViewMovie: '🎬 View Movie',
+    factCats: ['🎬 Improvised', '🎥 Behind the Scenes', '✨ Hidden Detail', '🎭 Actor', '🏆 Record & History']
   }
 };
 
@@ -1873,8 +1728,8 @@ function switchView(viewName, fromPopState = false) {
     document.getElementById('view-browse').classList.add('active');
   } else if (viewName === 'watchlist') {
     document.getElementById('view-watchlist').classList.add('active');
-  } else if (viewName === 'quiz') {
-    document.getElementById('view-quiz').classList.add('active');
+  } else if (viewName === 'facts') {
+    document.getElementById('view-facts').classList.add('active');
   }
 
   if (!fromPopState && viewName !== 'home') {
@@ -2668,346 +2523,82 @@ function closeModalOnBackdrop(e, id) {
 }
 
 
-/* ==================== MOVIE TRIVIA QUIZ GAME ==================== */
-const QUIZ_BEST_KEY = 'film_ruleti_quiz_best_v1';
-const QUIZ_TOTAL_Q = 10;
-let quizBest = loadQuizBest();
-let quizQuestions = [];
-let quizCurrent = 0;
-let quizScore = 0;
-let quizStreak = 0;
-let quizMaxStreak = 0;
-let quizCorrectCount = 0;
-let quizAnswered = false;
+/* ==================== INTERESTING MOVIE FACTS ==================== */
+const MOVIE_FACTS = [[330,"Yüzüklerin Efendisi: İki Kule","The Lord of the Rings: The Two Towers","2002",0,"Aragorn'un (Viggo Mortensen) öfkeyle ork miğferine tekme atıp diz çökerek çığlık attığı sahnede oyuncunun gerçekten iki ayak parmağı kırıldı. Yönetmen Peter Jackson bu gerçek acı çığlığını çok etkileyici bulduğu için sahneyi filmde bıraktı.","When Viggo Mortensen kicked the orc helmet and fell to his knees screaming, he actually broke two toes. Peter Jackson was so impressed by the genuine scream of pain that he kept that take in the film."],[65,"Kara Şövalye","The Dark Knight","2008",0,"Joker'in hastaneyi patlattığı sahnede patlamalar teknik bir aksaklık yüzünden bir anlığına durdu. Heath Ledger rolünden hiç çıkmadan elindeki kumandaya şaşkınca birkaç kez vurdu, patlama tam o anda devam etti ve sinema tarihinin en unutulmaz sahnelerinden biri ortaya çıktı.","During the hospital explosion, a technical delay caused the blasts to pause. Heath Ledger stayed completely in character, fiddling with the detonator until the explosions resumed—creating an iconic unscripted moment."],[287,"Zincirsiz","Django Unchained","2012",0,"Leonardo DiCaprio yemek masasına öfkeyle vurduğunda bardağı gerçekten kırdı ve eli ciddi şekilde kanadı. Rolünü kesmeden devam eden DiCaprio'nun bu gerçek performansı filme dahil edildi.","Leonardo DiCaprio accidentally smashed a real glass on the dinner table and badly cut his hand. He stayed in character without breaking the scene, and Quentin Tarantino kept the take in the final cut."],[95,"Yıldızlararası","Interstellar","2014",1,"Christopher Nolan filmdeki mısır tarlası sahneleri için bilgisayar efekti kullanmak yerine gerçekten 500 dönüm mısır ektirdi. Çekimler bittikten sonra hasat edilen mısırlar satıldı ve yapım ekibi buradan kâr bile etti.","Instead of using CGI for the cornfield scenes, Christopher Nolan had 500 acres of real corn planted. After filming wrapped, the corn was harvested and sold at a profit."],[634,"Matrix","The Matrix","1999",2,"Filmin simgesi haline gelen ve ekrandan aşağı akan o gizemli yeşil 'Matrix kodları', aslında tasarımcının eşine ait Japonca yemek kitabındaki suşi tariflerinin ters çevrilmiş karakterlerinden oluşuyor.","The iconic falling green Matrix code is actually made up of reversed Japanese sushi recipes scanned from the production designer's wife's cookbook."],[3337,"Baba","The Godfather","1972",0,"Açılış sahnesinde Marlon Brando'nun kucağında sevdiği kedi senaryoda yoktu. Yönetmen Francis Ford Coppola, stüdyo bahçesinde dolaşan sokak kedisini çekimden hemen önce Brando'nun kucağına bıraktı. Kedi o kadar yüksek sesle mırlıyordu ki Brando'nun bazı replikleri sonradan yeniden seslendirildi.","The cat in Marlon Brando's lap in the opening scene wasn't in the script. Francis Ford Coppola found a stray on the lot and handed it to Brando right before rolling; the cat purred so loudly that some dialogue had to be dubbed."],[25,"Titanik","Titanic","1997",2,"Jack'in Rose'un portresini çizdiği sahnede yakın planda görünen ve çizimi yapan eller Leonardo DiCaprio'ya değil, bizzat yönetmen James Cameron'a aittir.","In the famous sketching scene, the hands seen drawing Rose's portrait in close-up actually belong to director James Cameron, not Leonardo DiCaprio."],[4814,"Parazit","Parasite","2019",1,"Filmdeki zengin ailenin yaşadığı o kusursuz modern malikâne aslında gerçek bir ev değil; yönetmen Bong Joon-ho'nun kamera açılarına ve güneş ışığına göre sıfırdan inşa ettirdiği dev bir settir.","The sleek modern mansion of the wealthy Park family wasn't a real house—it was built from scratch as a massive set designed around Bong Joon-ho's exact camera angles and lighting needs."],[96,"Başlangıç","Inception","2010",1,"Otel koridorundaki yerçekimsiz dövüş sahnesi bilgisayar efektiyle değil, 360 derece dönebilen devasa bir mekanik koridor seti inşa edilerek gerçek zamanlı çekildi.","The zero-gravity hotel hallway fight wasn't CGI—it was filmed practically inside a giant rotating corridor rig built specifically for the sequence."],[662,"Dövüş Kulübü","Fight Club","1999",2,"Film boyunca neredeyse her sahnede gizli bir Starbucks kahve bardağı bulunur. David Fincher bunu tüketim kültürünü hicvetmek için bilerek yerleştirdi.","There is a Starbucks coffee cup hidden in almost every scene of the movie—placed intentionally by David Fincher as a subtle jab at consumer culture."],[1881,"Esaretin Bedeli","The Shawshank Redemption","1994",4,"Bugün tüm zamanların en yüksek puanlı filmi olarak bilinse de 1994'te vizyona girdiğinde gişede başarısız oldu; asıl ününe VHS kaset kiralamaları ve televizyon yayınlarıyla kavuştu.","Despite being one of the highest-rated films of all time today, it was a box-office disappointment in 1994 and only became a phenomenon through VHS rentals and TV airings."],[3232,"Ucuz Roman","Pulp Fiction","1994",2,"Çantanın içindeki gizemli altın ışık hiçbir zaman senaryoda açıklanmamıştır; aslında sadece çantanın içine gizlenmiş turuncu bir ampul ve pille oluşturulmuştur.","The mysterious golden glow inside the briefcase is never explained in the script—it was simply created using a hidden orange light bulb and a battery."],[675,"Jurassic Park","Jurassic Park","1993",1,"T-Rex'in o tüyler ürpertici kükremesi; bir bebek fil, bir kaplan ve bir timsahın seslerinin birleştirilip yavaşlatılmasıyla oluşturuldu.","The terrifying roar of the T-Rex was created by combining and slowing down the sounds of a baby elephant, a tiger, and an alligator."],[2091,"Kuzuların Sessizliği","The Silence of the Lambs","1991",3,"Anthony Hopkins, Hannibal Lecter rolüyle En İyi Erkek Oyuncu Oscar'ını kazandı ama filmde toplamda yalnızca 16 dakika boyunca ekranda görünüyor.","Anthony Hopkins won the Best Actor Oscar for Hannibal Lecter despite appearing on screen for only about 16 minutes of the entire film."],[809,"Forrest Gump","Forrest Gump","1994",3,"Tom Hanks bu film için sabit maaş yerine gişe hasılatından yüzde almayı seçti ve filmin dev başarısıyla yaklaşık 60 milyon dolar kazandı.","Tom Hanks opted for a percentage of the film's gross instead of an upfront salary, earning roughly $60 million from its massive box-office success."],[2975,"Can Dostum","Good Will Hunting","1997",0,"Robin Williams'ın ölen eşinin uykusunda çıkardığı komik sesleri anlattığı sahne tamamen doğaçlamaydı. Matt Damon o kadar gerçek güldü ki kameraman da gülmekten kamerayı hafifçe salladı.","Robin Williams completely improvised the story about his late wife's quirks. Matt Damon's laughter was genuine—and even the cameraman was shaking from laughing."],[2284,"Cinnet","The Shining","1980",1,"Jack Nicholson'ın 'Here's Johnny!' diyerek kapıyı baltayla kırdığı sahne için 60'tan fazla kapı harcandı; çünkü eski bir gönüllü itfaiyeci olan Nicholson normal kapıları çok hızlı parçalıyordu.","Over 60 doors were destroyed filming the 'Here's Johnny!' scene because Jack Nicholson, a former volunteer firefighter, chopped through standard prop doors way too quickly."],[274,"Gladyatör","Gladiator","2000",1,"Çekimler sırasında oyuncu Oliver Reed (Proximo) hayatını kaybetti. Yönetmen Ridley Scott, kalan birkaç sahneyi dublör ve erken dönem dijital yüz yerleştirme teknolojisiyle tamamladı.","Actor Oliver Reed passed away during production. Ridley Scott completed his remaining scenes using a body double and early CGI face-mapping."],[697,"Truman Show","The Truman Show","1998",2,"Film o kadar derin bir etki yarattı ki psikiyatride kişilerin kendi hayatlarının gizli kameralarla izlenen bir TV şovu olduğuna inanması 'Truman Show Sendromu' olarak adlandırıldı.","The film had such a cultural impact that psychiatrists coined the term 'The Truman Show Delusion' for patients who believe their lives are staged reality TV shows."],[439,"Zindan Adası","Shutter Island","2010",2,"Filmde dikkatli izleyicilerin ikinci izleyişte fark ettiği bir detay vardır: Teddy Daniels'ın (Leonardo DiCaprio) ateş ve suyla olan ilişkisi, gerçeği ve yanılsamayı temsil eden bilinçli bir ipucu olarak kurgulanmıştır.","On a second watch, you can spot subtle continuity clues: fire consistently represents Teddy's delusions, while water represents the harsh reality he is trying to avoid."],[1553,"Yedi","Se7en","1995",1,"Kevin Spacey, katil karakterinin kimliği sürpriz kalsın diye adının açılış jeneriğinde ve film afişlerinde yer almamasını bizzat istedi.","Kevin Spacey requested that his name be left off the opening credits and marketing materials so the killer's identity would remain a complete surprise."],[3454,"Olağan Şüpheliler","The Usual Suspects","1995",0,"Polis teşhis sırasındaki o ünlü gülme krizi sahnesi aslında ciddi olacaktı; ancak Benicio Del Toro çekim sırasında gaz çıkarınca tüm oyuncular gülmekten kendini alamadı ve yönetmen bu doğal anı filmde kullandı.","The iconic police lineup scene was supposed to be serious, but Benicio Del Toro kept passing gas during takes, causing the entire cast to crack up—and the director kept it."],[1541,"Oyuncak Hikayesi","Toy Story","1995",4,"Tamamı bilgisayar animasyonuyla (CGI) üretilen ilk uzun metrajlı sinema filmidir ve animasyon sinemasında yeni bir çağ açmıştır.","It was the first feature-length film created entirely with computer-generated imagery (CGI), ushering in a new era of animation."],[57,"Vol-i","WALL·E","2008",2,"Filmde ilk 39 dakika boyunca neredeyse hiç insan diyaloğu duyulmaz; hikâye tamamen görsel anlatım ve ses tasarımıyla aktarılır.","There is almost no human dialogue for the first 39 minutes of the film—the story is told almost entirely through visual storytelling and sound design."],[328,"Kayıp Balık Nemo","Finding Nemo","2003",1,"Pixar ekibi su altı dünyasını gerçeğe en yakın şekilde çizebilmek için tüplü dalış dersleri aldı ve okyanus biyolojisi seminerlerine katıldı.","To make the underwater world look authentic, Pixar animators took scuba diving lessons and attended marine biology lectures."],[66,"Yukarı Bak","Up","2009",2,"Carl'ın evini havalandırmak için filmde yaklaşık 10.297 balon çizildi; gerçek hayatta böyle bir evi kaldırmak içinse 20 milyondan fazla helyum balonu gerekirdi.","Animators drew roughly 10,297 balloons lifting Carl's house—though in real life, lifting a house like that would require over 20 million helium balloons."],[77,"Ters Yüz","Inside Out","2015",2,"Riley'nin brokoli yemekten nefret ettiği sahne, Japonya'da gösterime girerken yerel kültüre uyarlanarak yeşil biberle değiştirildi.","For the Japanese release, the scene where Riley hates broccoli was changed to green bell peppers, since Japanese kids generally dislike peppers more than broccoli."],[0,"Avatar","Avatar","2009",1,"Na'vi halkının konuştuğu dil uydurma seslerden ibaret değil; dilbilimci Paul Frommer tarafından sıfırdan, kendi dilbilgisi ve 1.000'den fazla kelimesiyle oluşturuldu.","The Na'vi language isn't gibberish—it was created from scratch by linguist Paul Frommer with its own grammar and over 1,000 words."],[127,"Mad Max: Fury Road","Mad Max: Fury Road","2015",1,"Filmdeki patlamaların, araba çarpışmalarının ve akrobasi sahnelerinin %80'inden fazlası bilgisayar efekti olmadan, gerçek araçlar ve dublörlerle çölde çekildi.","Over 80% of the stunts, explosions, and vehicle crashes were filmed practically in the desert using real custom-built cars and stunt performers."],[176,"Diriliş","The Revenant","2015",1,"Yönetmen Alejandro González Iñárritu ve görüntü yönetmeni Emmanuel Lubezki, filmi tamamen doğal gün ışığıyla çekti; bu yüzden bazı günler yalnızca birkaç saat çekim yapılabildi.","Director Alejandro González Iñárritu and cinematographer Emmanuel Lubezki shot the entire film using only natural light, limiting filming to just a few hours a day."],[298,"Para Avcısı","The Wolf of Wall Street","2013",0,"Matthew McConaughey'nin göğsüne vurup mırıldandığı o meşhur ritüel senaryoda yoktu; oyuncunun çekim öncesi sesini açmak için yaptığı ısınma hareketini Leonardo DiCaprio çok beğenince sahneye eklendi.","Matthew McConaughey's famous chest-thumping chant was actually his real pre-take vocal warm-up. Leonardo DiCaprio loved it so much they added it to the scene."],[16,"Yenilmezler","The Avengers","2012",0,"Robert Downey Jr. sette sürekli gizlice atıştırmalık saklıyordu. Tony Stark'ın laboratuvarda yaban mersini yiyip Bruce Banner'a ikram ettiği an tamamen gerçek ve doğaçlamaydı.","Robert Downey Jr. constantly hid snacks on set. The scene where Tony Stark casually eats blueberries and offers them to Bruce Banner was completely unscripted."],[68,"Demir Adam","Iron Man","2008",0,"Filmin finalindeki 'I am Iron Man' (Ben Demir Adam'ım) repliği senaryoda yoktu. Robert Downey Jr. bunu doğaçlama söyledi ve Marvel Sinematik Evreni'nin tüm tonunu belirledi.","The iconic closing line 'I am Iron Man' was improvised by Robert Downey Jr., completely changing the tone of the entire Marvel Cinematic Universe."],[197,"Harry Potter ve Felsefe Taşı","Harry Potter and the Philosopher's Stone","2001",1,"Büyük Salon sahnesinde tavanda süzülen yüzlerce mum ilk çekimlerde gerçekten yanıyordu; ancak ipler eriyip mumlar düşmeye başlayınca güvenlik için dijital efektlere geçildi.","The floating candles in the Great Hall were originally real lit candles suspended by wires, until the flames began burning through the strings and they switched to CGI."],[191,"Harry Potter ve Azkaban Tutsağı","Harry Potter and the Prisoner of Azkaban","2004",3,"Yönetmen Alfonso Cuarón, üç başrol oyuncusundan karakterlerini anlatan birer kompozisyon yazmasını istedi. Emma Watson 16 sayfa yazdı, Daniel Radcliffe 1 sayfa yazdı, Rupert Grint ise hiç teslim etmedi—tıpkı karakterleri gibi!","Director Alfonso Cuarón asked the trio to write essays about their characters. Emma Watson wrote 16 pages, Daniel Radcliffe wrote 1 page, and Rupert Grint never turned his in—just like their characters."],[199,"Karayip Korsanları: Siyah İnci'nin Laneti","Pirates of the Caribbean: The Curse of the Black Pearl","2003",3,"Disney yöneticileri Johnny Depp'in Kaptan Jack Sparrow'u canlandırma tarzından başlangıçta hiç hoşlanmadı ve 'Sarhoş mu yoksa tuhaf mı?' diye sorarak onu kovmayı bile düşündü.","Disney executives initially hated Johnny Depp's eccentric portrayal of Captain Jack Sparrow and even considered firing him before seeing how audiences adored the character."],[2285,"Geleceğe Dönüş","Back to the Future","1985",1,"Zaman makinesi ilk senaryo taslaklarında bir DeLorean otomobil değil, nükleer patlamayla çalışan bir buzdolabıydı. Çocukların kendilerini buzdolabına kilitlemesinden endişe edilince arabaya çevrildi.","In early drafts of the script, the time machine was a refrigerator rather than a DeLorean. It was changed out of concern that kids might accidentally lock themselves inside fridges."],[2809,"Jaws","Jaws","1975",1,"Mekanik köpekbalığı 'Bruce' çekimler boyunca sürekli bozulduğu için Steven Spielberg köpekbalığını filmde çok az gösterebildi. Bu zorunluluk, görünmeyen tehlikeyle gerilimi katlayan bir başyapıt doğurdu.","The mechanical shark 'Bruce' broke down so often that Steven Spielberg had to keep it off-screen for most of the film—accidentally making the suspense far more terrifying."],[2967,"E.T.","E.T. the Extra-Terrestrial","1982",1,"Steven Spielberg, çocuk oyuncuların E.T. ile vedalaşırken gerçek duygular yaşaması için filmi neredeyse tamamen kronolojik sırayla çekti.","Steven Spielberg shot the movie mostly in chronological order so the child actors would form a real bond with E.T. and deliver genuine emotion in the farewell scene."],[494,"Aslan Kral","The Lion King","1994",1,"Disney'de birçok kıdemli animatör o dönem 'Pocahontas'ın daha büyük hit olacağını düşünerek Aslan Kral yerine o projeyi seçti; ancak Aslan Kral tarihin en büyük animasyon başarılarından biri oldu.","Many senior Disney animators chose to work on 'Pocahontas' instead, thinking it would be the bigger hit—only for The Lion King to become a historic phenomenon."],[2294,"Ruhların Kaçışı","Spirited Away","2001",4,"Hayao Miyazaki'nin başyapıtı, En İyi Animasyon Filmi Oscar'ını kazanan ilk (ve uzun yıllar tek) elle çizilmiş Japon anime filmi oldu.","Hayao Miyazaki's masterpiece became the first hand-drawn Japanese anime to win the Academy Award for Best Animated Feature."],[2731,"Baba 2","The Godfather: Part II","1974",4,"En İyi Film Oscar'ını kazanan ilk devam filmi oldu. Ayrıca Robert De Niro ve Marlon Brando, aynı karakteri (Vito Corleone) oynayarak Oscar kazanan ilk ikili olarak tarihe geçti.","It was the first sequel to win Best Picture, and Robert De Niro and Marlon Brando became the first actors to win Oscars for playing the same character."],[1818,"Schindler'in Listesi","Schindler's List","1993",1,"Steven Spielberg bu filmden hiç maaş almadı; kazandığı tüm geliri Holokost tarihini belgeleyen Shoah Vakfı'na bağışladı.","Steven Spielberg refused to take a salary for the film, donating all of his earnings to establish the Shoah Foundation."],[628,"Er Ryan'ı Kurtarmak","Saving Private Ryan","1998",3,"Çekimler öncesi tüm başrol oyuncuları zorlu bir askeri eğitim kampına alındı—sadece Matt Damon hariç! Yönetmen, diğer askerlerin ona karşı gerçek bir kırgınlık hissetmesini istemişti.","All the main cast underwent brutal boot camp training except Matt Damon, intentionally done by Spielberg so the other actors would feel real resentment toward his character."],[556,"Cesur Yürek","Braveheart","1995",1,"Büyük savaş sahnelerindeki figüranların çoğu İrlanda Ordusu'nun yedek askerleriydi; bu sayede binlerce kişi aynı anda disiplinli savaş düzeni alabildi.","Most of the extras in the massive battle scenes were members of the Irish Army Reserve, allowing thousands of people to perform coordinated battle formations."],[3158,"Yaratık","Alien","1979",0,"Göğüs kafesinden yaratığın fırladığı o şok edici sahnede oyunculara ne olacağı detaylıca anlatılmamıştı; yüzlerindeki dehşet ve çığlıklar tamamen gerçekti.","The cast wasn't told the exact details of the chestburster scene beforehand, so their shocked reactions and screams were completely genuine."],[279,"Terminatör 2","Terminator 2: Judgment Day","1991",3,"Arnold Schwarzenegger bu filmde toplamda sadece 700 kelime konuştu ve aldığı ücret hesaplandığında kelime başına yaklaşık 21.429 dolar kazanmış oldu.","Arnold Schwarzenegger spoke only about 700 words in the entire movie, working out to roughly $21,429 per word."],[690,"Yeşil Yol","The Green Mile","1999",1,"John Coffey'i canlandıran Michael Clarke Duncan aslında 1.96 boyundaydı; ancak kamera açıları ve perspektif hileleriyle olduğundan çok daha devasa gösterildi.","Michael Clarke Duncan was 6'5\" (1.96 m), but clever camera angles and forced perspective were used to make John Coffey look even more towering."],[571,"Soysuzlar Çetesi","Inglourious Basterds","2009",3,"Quentin Tarantino, Hans Landa karakterini oynayacak kadar çok dilli ve karizmatik bir oyuncu bulamadığı için filmi neredeyse iptal edecekti; ta ki Christoph Waltz seçmelere gelene kadar.","Quentin Tarantino nearly canceled the film because he couldn't find an actor who could pull off the multilingual Hans Landa—until Christoph Waltz auditioned."],[3865,"Whiplash","Whiplash","2014",1,"Film yalnızca 19 günde çekildi. Miles Teller, davul sahnelerinde elleri gerçekten su toplayıp kanayana kadar çaldı ve bateri bagetlerindeki kanın bir kısmı gerçekti.","The entire film was shot in just 19 days. Miles Teller drummed until his hands blistered, and some of the blood seen on the drumsticks was real."],[4829,"Aşıklar Şehri","La La Land","2016",1,"Açılıştaki otoban dans sahnesi tek plan gibi görünse de aslında üç ayrı çekimin ustaca birleştirilmesiyle oluşturuldu ve Los Angeles'ta gerçek bir otoyol rampası iki gün boyunca kapatıldı.","The opening freeway musical number looks like a single continuous shot, but it was stitched together from three takes on a real Los Angeles freeway ramp closed for two days."],[4805,"Joker","Joker","2019",3,"Joaquin Phoenix, Arthur Fleck'in o rahatsız edici gülüşünü geliştirmek için patolojik gülme bozukluğu olan gerçek hastaların videolarını aylarca inceledi ve rol için 24 kilo verdi.","Joaquin Phoenix lost 52 pounds for the role and studied videos of people with pathological laughter disorders to craft Arthur Fleck's haunting laugh."],[4865,"Oppenheimer","Oppenheimer","2023",1,"Christopher Nolan, Trinity nükleer test patlamasını sıfır bilgisayar efektiyle (CGI olmadan), gerçek patlayıcılar ve yüksek hızlı kameralarla pratik olarak canlandırdı.","Christopher Nolan recreated the Trinity nuclear test explosion with zero CGI, using real pyrotechnics and high-speed cameras."],[4843,"Dune: Çöl Gezegeni","Dune","2021",1,"Filmdeki dev kum solucanlarının sesi, kumların altına yerleştirilen mikrofonların titreşimleriyle kaydedilen gerçek akustik seslerden tasarlandı.","The sound of the giant sandworms was designed using real acoustic recordings captured by burying microphones in sand and vibrating it."],[4949,"Her Şey Her Yerde Aynı Anda","Everything Everywhere All at Once","2022",1,"Filmdeki görsel efektlerin büyük bölümü dev bir Hollywood stüdyosu tarafından değil, çoğu YouTube derslerinden öğrenmiş yalnızca 5–9 kişilik küçük bir ekip tarafından yapıldı.","Most of the film's mind-bending visual effects were created by a tiny team of just 5 to 9 people—many of whom were self-taught via YouTube tutorials."],[1532,"Büyük Budapeşte Oteli","The Grand Budapest Hotel","2014",2,"Wes Anderson filmdeki farklı zaman dilimlerini ayırmak için üç farklı ekran oranı (aspect ratio) kullandı: 1930'lar için kareye yakın 1.37:1, 1960'lar için geniş ekran ve 1980'ler için modern oran.","Wes Anderson used three different aspect ratios to distinguish the film's different eras: boxy 1.37:1 for the 1930s, widescreen for the 1960s, and modern framing for the 1980s."],[1829,"İhtiyarlara Yer Yok","No Country for Old Men","2007",2,"Filmde neredeyse hiç geleneksel film müziği (soundtrack) yoktur; gerilimin tamamı sessizlik, rüzgâr sesi ve ayak sesleriyle kurulur.","The film contains almost no traditional musical score at all, relying on silence, wind, and footsteps to build relentless tension."],[1855,"Kan Dökülecek","There Will Be Blood","2007",3,"Daniel Day-Lewis, Daniel Plainview karakterinin sesini oturtabilmek için 19. yüzyıl sonundan kalma eski petrol işçilerinin ses kayıtlarını dinleyerek iki yıl hazırlandı.","Daniel Day-Lewis spent two years preparing for Daniel Plainview, studying late-19th-century archival voice recordings to craft his distinctive voice."],[2152,"Sil Baştan","Eternal Sunshine of the Spotless Mind","2004",1,"Filmdeki hafıza silinme efektlerinin çoğu bilgisayar efekti değil, yönetmen Michel Gondry'nin eski usul kamera hileleri, hareketli dekorlar ve ışık oyunlarıyla yaptığı pratik numaralardır.","Most of the surreal memory-erasure effects were done practically in-camera using moving sets, lighting tricks, and old-school illusions rather than CGI."],[1196,"Prestij","The Prestige","2006",2,"Filmin hemen başında yerde görülen onlarca silindir şapka, aslında filmin finalindeki büyük sırrı izleyicinin gözünün önüne daha ilk dakikalarda sermektedir.","The field of identical top hats shown in the very first minutes of the film quietly reveals the movie's biggest final twist right in plain sight."],[3573,"Akıl Defteri","Memento","2000",2,"Filmdeki renkli sahneler zaman çizelgesinde geriye doğru, siyah-beyaz sahneler ise ileriye doğru akar ve iki hikâye tam finalde birleşir.","The color scenes move backward in time while the black-and-white scenes move forward, with both timelines meeting right at the finale."],[1145,"Altıncı His","The Sixth Sense","1999",2,"Filmde kırmızı renk yalnızca ölüler dünyasıyla bir temas veya ipucu olduğunda (kapı kolu, balon, kazak gibi) bilinçli olarak ekranda belirir.","The color red is used deliberately throughout the film to signal moments when the living world is touched by the supernatural."],[493,"Akıl Oyunları","A Beautiful Mind","2001",2,"John Nash'in hayali arkadaşları film boyunca hiçbir fiziksel nesneye dokunmaz ya da başka insanlarla etkileşime girmez; küçük kızın koşarken güvercinleri ürkütmemesi bunun en zarif ipucudur.","John Nash's imaginary companions never physically interact with the real world—notice how the little girl runs right through a flock of pigeons without scattering them."],[384,"Yeni Hayat","Cast Away","2000",3,"Tom Hanks'in adadaki dönüşümünün gerçekçi olması için çekimler tam bir yıl durduruldu; bu sürede Hanks 25 kilo verdi ve saç-sakalını uzattı. Yönetmen Robert Zemeckis ise o boşlukta başka bir film çekti!","Production paused for an entire year so Tom Hanks could lose 55 pounds and grow his hair and beard naturally—and director Robert Zemeckis shot another movie during the break."],[4333,"Rocky","Rocky","1976",4,"Sylvester Stallone senaryoyu yalnızca 3,5 günde yazdı. O kadar parasızdı ki köpeğini satmak zorunda kalmıştı; filmi satıp ilk parasını alınca yaptığı ilk şey köpeğini geri almak oldu.","Sylvester Stallone wrote the script in just 3.5 days. He was so broke he had to sell his dog—and buying his dog back was the first thing he did after selling the screenplay."],[2912,"Yıldız Savaşları","Star Wars","1977",1,"Işın kılıcının o ikonik vızıltı sesi, eski bir film projektörünün motor sesiyle bozuk bir televizyon tüpünün çıkardığı parazitin mikrofonla birleştirilmesiyle üretildi.","The iconic lightsaber hum was created by blending the motor sound of an old film projector with the interference buzz of a television picture tube."],[329,"Yüzüklerin Efendisi: Kralın Dönüşü","The Lord of the Rings: The Return of the King","2003",4,"Aday gösterildiği 11 Oscar ödülünün 11'ini de kazanarak sıfır kayıpla en çok Oscar alan film rekorunu kırdı.","It won all 11 Academy Awards it was nominated for, setting the record for the largest clean sweep in Oscar history."],[118,"Ratatuy","Ratatouille","2007",1,"Animatörler çorba ve yemeklerin buharını, kıvamını ve parlaklığını doğru çizebilmek için stüdyo mutfağında 270'ten fazla gerçek yemek pişirip fotoğrafladı.","To animate the food realistically, Pixar artists cooked and photographed over 270 real dishes in their studio kitchen."],[42,"Oyuncak Hikayesi 3","Toy Story 3","2010",2,"Filmdeki çöp kamyonu şoförü, ilk filmde oyuncaklara işkence eden komşu çocuk Sid'in büyümüş halidir; üzerinde hâlâ aynı kurukafalı tişört vardır.","The garbage man in Toy Story 3 is actually Sid, the toy-torturing neighbor from the first film—still wearing his signature skull t-shirt."],[899,"Şrek","Shrek","2001",4,"Akademi Ödülleri'nde 'En İyi Animasyon Filmi' kategorisi ilk kez 2002 yılında açıldı ve bu ödülü tarihte ilk kazanan film Şrek oldu.","When the Academy Awards introduced the Best Animated Feature category in 2002, Shrek became the very first film to win it."],[4813,"Coco","Coco","2017",2,"Filmdeki gitar çalma sahnelerinde parmak hareketleri rastgele çizilmedi; gerçek müzisyenlerin ellerine küçük kameralar bağlanarak her akor birebir doğru aktarıldı.","Every guitar chord played in the film is musically accurate—animators mounted GoPro cameras on real musicians' guitars to match every finger position."],[4831,"Örümcek-Adam: Örümcek Evreninde","Spider-Man: Into the Spider-Verse","2018",2,"Miles Morales filmin başında acemiyken saniyede 12 kare (daha kesik) hızında, ustalaşıp Örümcek-Adam olduğunda ise saniyede 24 kare (akıcı) hızında canlandırıldı.","Miles Morales is animated at 12 frames per second early in the film to show his clumsiness, then shifts to a smooth 24 frames per second once he masters his powers."],[270,"Marslı","The Martian","2015",1,"NASA, senaryonun bilimsel doğruluğu için yapım ekibine doğrudan danışmanlık verdi; filmdeki uzay giysileri ve yaşam modülleri gerçek Mars projelerinden esinlendi.","NASA consulted extensively on the script to ensure scientific accuracy, with the film's habitats and spacesuits modeled after real Mars mission concepts."],[239,"Yerçekimi","Gravity","2013",1,"Sandra Bullock'un uzaydaki ağırlıksızlığını yansıtabilmek için etrafı binlerce LED ışıkla kaplı özel bir 'Işık Kutusu' (Light Box) icat edildi; bu teknoloji sonraki birçok Hollywood filminde standart oldu.","To simulate weightlessness and shifting space lighting on Sandra Bullock, filmmakers invented the 'Light Box'—an LED-lined cube that later became an industry standard."],[4824,"Kapan","Get Out","2017",4,"Yalnızca 4.5 milyon dolar bütçeyle çekilen film dünya çapında 255 milyon doların üzerinde hasılat elde etti ve Jordan Peele'e En İyi Özgün Senaryo Oscar'ını kazandırdı.","Made on a modest $4.5 million budget, the film grossed over $255 million worldwide and earned Jordan Peele the Oscar for Best Original Screenplay."],[3,"Kara Şövalye Yükseliyor","The Dark Knight Rises","2012",1,"Bane'in ses tonu Tom Hardy tarafından 19. yüzyılda yaşamış İrlandalı çıplak elli boksör Bartley Gorman'ın aksanından esinlenerek yaratıldı.","Tom Hardy based Bane's distinctive voice on Bartley Gorman, a famous bare-knuckle boxer of Irish Traveller heritage."],[4849,"Avatar: Suyun Yolu","Avatar: The Way of Water","2022",3,"Kate Winslet su altı hareket yakalama çekimleri sırasında nefesini tam 7 dakika 14 saniye tutarak Tom Cruise'un önceki set rekorunu kırdı.","Kate Winslet held her breath underwater for 7 minutes and 14 seconds during motion-capture filming, breaking Tom Cruise's previous on-set record."],[-1,"Görevimiz Tehlike: Yansımalar","Mission: Impossible - Fallout","2018",3,"Tom Cruise iki bina arasında atladığı sahnede ayak bileğini gerçekten kırdı ama çekimi yarıda bırakmayıp topallayarak duvara tırmandı; o gerçek an filmde kullanıldı.","Tom Cruise broke his ankle jumping between buildings, yet pulled himself up and limped past the camera to finish the shot—and that exact take made the movie."],[4871,"Top Gun: Maverick","Top Gun: Maverick","2022",1,"Kokpit sahnelerindeki oyuncular gerçekten F/A-18 savaş uçaklarının arka koltuğunda uçtu ve yüksek G kuvvetine dayanabilmek için 3 aylık özel havacılık eğitimi aldı.","The actors actually flew in the back seats of real F/A-18 fighter jets for the cockpit scenes, undergoing a 3-month aviation training program to handle the G-forces."],[4815,"John Wick","John Wick","2014",3,"Keanu Reeves filmdeki dövüş ve silah sahnelerinin %90'ından fazlasını dublör kullanmadan bizzat kendisi gerçekleştirdi.","Keanu Reeves performed over 90% of his own stunts and tactical combat choreography without a stunt double."]];
+let factsOrder = [];
+let factPos = 0;
 
-function loadQuizBest() {
-  try { return parseInt(localStorage.getItem(QUIZ_BEST_KEY) || '0', 10) || 0; } catch (e) { return 0; }
-}
-function saveQuizBest(val) {
-  quizBest = val;
-  try { localStorage.setItem(QUIZ_BEST_KEY, String(val)); } catch (e) {}
-}
-
-function shuffleArr(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
+function initFactsOrder() {
+  factsOrder = MOVIE_FACTS.map((_, i) => i);
+  for (let i = factsOrder.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [factsOrder[i], factsOrder[j]] = [factsOrder[j], factsOrder[i]];
   }
-  return a;
+  factPos = 0;
 }
 
-function openQuizMode() {
-  switchView('quiz');
-  startQuizGame();
+function openFactsMode() {
+  if (!factsOrder.length) initFactsOrder();
+  switchView('facts');
+  renderCurrentFact();
 }
 
-function buildQuizPools() {
-  const withDir = [];
-  const withCast = [];
-  const withPoster = [];
-  const ratingPool = [];
-  for (let i = 0; i < MOVIES.length; i++) {
-    const m = MOVIES[i];
-    if (m[3] >= 1200) {
-      if (m[5]) withDir.push(i);
-      if (m[6]) withCast.push(i);
-      if (m[8]) withPoster.push(i);
-      if (m[2] >= 5.0) ratingPool.push(i);
-    }
-  }
-  return { withDir, withCast, withPoster, ratingPool };
-}
+function renderCurrentFact() {
+  if (!factsOrder.length) initFactsOrder();
+  const fIdx = factsOrder[factPos];
+  const f = MOVIE_FACTS[fIdx];
+  const movieIdx = f[0];
+  const title = lang === 'en' ? f[2] : f[1];
+  const year = f[3];
+  const catIdx = f[4];
+  const text = lang === 'en' ? f[6] : f[5];
 
-function generateQuizQuestions() {
-  const { withDir, withCast, withPoster, ratingPool } = buildQuizPools();
-  const allDirectors = Array.from(new Set(withDir.map(i => MOVIES[i][5]).filter(Boolean)));
-  const allActors = Array.from(new Set(
-    withCast.flatMap(i => MOVIES[i][6].split(',').map(s => s.trim())).filter(Boolean)
-  ));
+  const card = document.getElementById('fact-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'fadeIn 0.22s ease';
 
-  const types = shuffleArr(['director', 'actorMovie', 'movieActor', 'rating', 'year', 'poster', 'director', 'actorMovie', 'rating', 'poster']);
-  const usedMovieIdx = new Set();
-  const qs = [];
+  document.getElementById('f-cat').textContent = t('factCats')[catIdx] || '';
+  document.getElementById('f-counter').textContent = `${factPos + 1} / ${factsOrder.length}`;
+  document.getElementById('f-title').textContent = title;
+  document.getElementById('f-year').textContent = year;
+  document.getElementById('f-text').textContent = text;
 
-  for (const qType of types) {
-    if (qType === 'director' && withDir.length >= 10) {
-      let idx = withDir[Math.floor(Math.random() * withDir.length)];
-      let tries = 0;
-      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withDir[Math.floor(Math.random() * withDir.length)];
-      usedMovieIdx.add(idx);
-      const m = MOVIES[idx];
-      const correct = m[5];
-      const distractors = new Set();
-      while (distractors.size < 3) {
-        const d = allDirectors[Math.floor(Math.random() * allDirectors.length)];
-        if (d !== correct) distractors.add(d);
-      }
-      const options = shuffleArr([correct, ...distractors]);
-      qs.push({
-        type: 'director',
-        catKey: 'qCatDirector',
-        poster: m[8] ? ('https://image.tmdb.org/t/p/w500' + m[8]) : '',
-        textTr: `"${m[0]}" (${m[1]}) filminin yönetmeni kimdir?`,
-        textEn: `Who directed "${m[0]}" (${m[1]})?`,
-        options,
-        correctIdx: options.indexOf(correct),
-        factTr: `${m[0]} (${m[1]}), ${correct} tarafından yönetildi (★ ${m[2]}).`,
-        factEn: `${m[0]} (${m[1]}) was directed by ${correct} (★ ${m[2]}).`
-      });
-    } else if (qType === 'actorMovie' && withCast.length >= 10) {
-      let idx = withCast[Math.floor(Math.random() * withCast.length)];
-      let tries = 0;
-      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withCast[Math.floor(Math.random() * withCast.length)];
-      usedMovieIdx.add(idx);
-      const m = MOVIES[idx];
-      const actors = m[6].split(',').map(s => s.trim()).filter(Boolean);
-      const actor = actors[0];
-      const correct = m[0];
-      const distractors = new Set();
-      let dtries = 0;
-      while (distractors.size < 3 && dtries++ < 80) {
-        const oIdx = withCast[Math.floor(Math.random() * withCast.length)];
-        const om = MOVIES[oIdx];
-        if (om[0] !== correct && !om[6].includes(actor)) {
-          distractors.add(om[0]);
-        }
-      }
-      const options = shuffleArr([correct, ...distractors]);
-      qs.push({
-        type: 'actorMovie',
-        catKey: 'qCatActorMovie',
-        poster: '',
-        textTr: `${actor} aşağıdaki filmlerden hangisinde rol almıştır?`,
-        textEn: `Which of the following movies stars ${actor}?`,
-        options,
-        correctIdx: options.indexOf(correct),
-        factTr: `${actor}, ${m[1]} yapımı "${m[0]}" filminde rol aldı.`,
-        factEn: `${actor} starred in "${m[0]}" (${m[1]}).`
-      });
-    } else if (qType === 'movieActor' && withCast.length >= 10) {
-      let idx = withCast[Math.floor(Math.random() * withCast.length)];
-      let tries = 0;
-      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withCast[Math.floor(Math.random() * withCast.length)];
-      usedMovieIdx.add(idx);
-      const m = MOVIES[idx];
-      const actors = m[6].split(',').map(s => s.trim()).filter(Boolean);
-      const correct = actors[0];
-      const distractors = new Set();
-      while (distractors.size < 3) {
-        const a = allActors[Math.floor(Math.random() * allActors.length)];
-        if (!actors.includes(a)) distractors.add(a);
-      }
-      const options = shuffleArr([correct, ...distractors]);
-      qs.push({
-        type: 'movieActor',
-        catKey: 'qCatMovieActor',
-        poster: m[8] ? ('https://image.tmdb.org/t/p/w500' + m[8]) : '',
-        textTr: `Aşağıdaki oyunculardan hangisi "${m[0]}" (${m[1]}) filminde oynamıştır?`,
-        textEn: `Which actor starred in "${m[0]}" (${m[1]})?`,
-        options,
-        correctIdx: options.indexOf(correct),
-        factTr: `"${m[0]}" oyuncu kadrosu: ${m[6]}.`,
-        factEn: `Cast of "${m[0]}": ${m[6]}.`
-      });
-    } else if (qType === 'rating' && ratingPool.length >= 20) {
-      const picked = [];
-      let tries = 0;
-      while (picked.length < 4 && tries++ < 150) {
-        const cand = ratingPool[Math.floor(Math.random() * ratingPool.length)];
-        const cm = MOVIES[cand];
-        if (picked.some(p => Math.abs(MOVIES[p][2] - cm[2]) < 0.4 || MOVIES[p][0] === cm[0])) continue;
-        picked.push(cand);
-      }
-      if (picked.length === 4) {
-        let bestIdx = picked[0];
-        for (const p of picked) if (MOVIES[p][2] > MOVIES[bestIdx][2]) bestIdx = p;
-        const options = picked.map(p => `${MOVIES[p][0]} (${MOVIES[p][1]})`);
-        const correctIdx = picked.indexOf(bestIdx);
-        const bm = MOVIES[bestIdx];
-        qs.push({
-          type: 'rating',
-          catKey: 'qCatRating',
-          poster: '',
-          textTr: `Aşağıdaki filmlerden hangisinin puanı en yüksektir?`,
-          textEn: `Which of these movies has the highest rating?`,
-          options,
-          correctIdx,
-          factTr: `"${bm[0]}" ★ ${bm[2].toFixed(1)} puanla en yüksek puana sahip!`,
-          factEn: `"${bm[0]}" leads with ★ ${bm[2].toFixed(1)}!`
-        });
-      }
-    } else if (qType === 'year' && withPoster.length >= 10) {
-      let idx = withPoster[Math.floor(Math.random() * withPoster.length)];
-      let tries = 0;
-      while ((usedMovieIdx.has(idx) || !MOVIES[idx][1]) && tries++ < 30) idx = withPoster[Math.floor(Math.random() * withPoster.length)];
-      usedMovieIdx.add(idx);
-      const m = MOVIES[idx];
-      const y = parseInt(m[1], 10);
-      const offsets = shuffleArr([-5, -3, -2, 2, 3, 5]).filter(o => y + o <= 2026 && y + o >= 1970).slice(0, 3);
-      const options = shuffleArr([String(y), ...offsets.map(o => String(y + o))]);
-      qs.push({
-        type: 'year',
-        catKey: 'qCatYear',
-        poster: m[8] ? ('https://image.tmdb.org/t/p/w500' + m[8]) : '',
-        textTr: `"${m[0]}" hangi yılda vizyona girmiştir?`,
-        textEn: `In what year was "${m[0]}" released?`,
-        options,
-        correctIdx: options.indexOf(String(y)),
-        factTr: `"${m[0]}" ${y} yılında vizyona girdi (★ ${m[2]}).`,
-        factEn: `"${m[0]}" was released in ${y} (★ ${m[2]}).`
-      });
-    } else if (qType === 'poster' && withPoster.length >= 10) {
-      let idx = withPoster[Math.floor(Math.random() * withPoster.length)];
-      let tries = 0;
-      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withPoster[Math.floor(Math.random() * withPoster.length)];
-      usedMovieIdx.add(idx);
-      const m = MOVIES[idx];
-      const correct = m[0];
-      const distractors = new Set();
-      while (distractors.size < 3) {
-        const o = MOVIES[withPoster[Math.floor(Math.random() * withPoster.length)]];
-        if (o[0] !== correct) distractors.add(o[0]);
-      }
-      const options = shuffleArr([correct, ...distractors]);
-      qs.push({
-        type: 'poster',
-        catKey: 'qCatPoster',
-        poster: 'https://image.tmdb.org/t/p/w500' + m[8],
-        textTr: `Bu afiş hangi filme aittir?`,
-        textEn: `Which movie does this poster belong to?`,
-        options,
-        correctIdx: options.indexOf(correct),
-        factTr: `Bu afiş ${m[1]} yapımı "${m[0]}" filmine ait (★ ${m[2]}).`,
-        factEn: `This poster is from "${m[0]}" (${m[1]}, ★ ${m[2]}).`
-      });
-    }
-  }
-  return qs.slice(0, QUIZ_TOTAL_Q);
-}
-
-function startQuizGame() {
-  quizQuestions = generateQuizQuestions();
-  quizCurrent = 0;
-  quizScore = 0;
-  quizStreak = 0;
-  quizMaxStreak = 0;
-  quizCorrectCount = 0;
-  quizAnswered = false;
-  document.getElementById('quiz-play-card').style.display = 'flex';
-  document.getElementById('quiz-result-card').style.display = 'none';
-  renderQuizQuestion();
-}
-
-function updateQuizStatsUI() {
-  document.getElementById('q-st-num').textContent = `${Math.min(quizCurrent + 1, quizQuestions.length)}/${quizQuestions.length}`;
-  document.getElementById('q-st-score').textContent = quizScore;
-  document.getElementById('q-st-streak').textContent = `🔥 ${quizStreak}`;
-  document.getElementById('q-st-best').textContent = quizBest;
-  const pct = (quizCurrent / Math.max(1, quizQuestions.length)) * 100;
-  document.getElementById('quiz-progress-fill').style.width = pct + '%';
-}
-
-function renderQuizQuestion() {
-  quizAnswered = false;
-  updateQuizStatsUI();
-  const q = quizQuestions[quizCurrent];
-  if (!q) { showQuizResults(); return; }
-
-  document.getElementById('q-cat-badge').textContent = t(q.catKey);
-  const posterEl = document.getElementById('q-poster');
-  if (q.poster) {
-    posterEl.style.display = 'flex';
-    posterEl.innerHTML = `<img src="${q.poster}" alt="">`;
+  const posterEl = document.getElementById('f-poster');
+  const openBtn = document.getElementById('f-open-btn');
+  if (movieIdx >= 0 && MOVIES[movieIdx]) {
+    posterEl.dataset.movieIdx = String(movieIdx);
+    loadPosterInto(posterEl, movieIdx);
+    openBtn.style.display = 'inline-block';
+    openBtn.textContent = t('factViewMovie');
   } else {
-    posterEl.style.display = 'none';
-    posterEl.innerHTML = '';
-  }
-
-  document.getElementById('q-text').textContent = lang === 'en' ? q.textEn : q.textTr;
-  document.getElementById('q-quote').style.display = 'none';
-
-  const fb = document.getElementById('q-feedback');
-  fb.className = 'quiz-feedback';
-  fb.textContent = '';
-
-  const nextBtn = document.getElementById('q-next-btn');
-  nextBtn.style.display = 'none';
-
-  const optsWrap = document.getElementById('q-options');
-  optsWrap.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-  q.options.forEach((opt, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'quiz-opt-btn';
-    btn.innerHTML = `<span class="quiz-opt-key">${letters[idx]}</span><span>${escapeHtml(opt)}</span>`;
-    btn.onclick = () => selectQuizAnswer(idx);
-    optsWrap.appendChild(btn);
-  });
-}
-
-function selectQuizAnswer(chosenIdx) {
-  if (quizAnswered) return;
-  quizAnswered = true;
-  const q = quizQuestions[quizCurrent];
-  const btns = document.querySelectorAll('#q-options .quiz-opt-btn');
-  btns.forEach(b => b.disabled = true);
-
-  const fb = document.getElementById('q-feedback');
-  const fact = lang === 'en' ? q.factEn : q.factTr;
-
-  if (chosenIdx === q.correctIdx) {
-    btns[chosenIdx].classList.add('correct');
-    quizStreak++;
-    quizCorrectCount++;
-    if (quizStreak > quizMaxStreak) quizMaxStreak = quizStreak;
-    const pts = 100 + (quizStreak > 1 ? (quizStreak - 1) * 20 : 0);
-    quizScore += pts;
-    if (quizScore > quizBest) saveQuizBest(quizScore);
-    fb.className = 'quiz-feedback ok';
-    fb.textContent = `✓ ${t('qCorrect')} (+${pts}) ${fact}`;
-  } else {
-    btns[chosenIdx].classList.add('wrong');
-    if (btns[q.correctIdx]) btns[q.correctIdx].classList.add('correct');
-    quizStreak = 0;
-    fb.className = 'quiz-feedback err';
-    fb.textContent = `✗ ${t('qWrong')} ${q.options[q.correctIdx]}. ${fact}`;
-  }
-
-  updateQuizStatsUI();
-  const nextBtn = document.getElementById('q-next-btn');
-  nextBtn.textContent = quizCurrent + 1 >= quizQuestions.length ? t('qFinish') : t('qNext');
-  nextBtn.style.display = 'block';
-}
-
-function nextQuizQuestion() {
-  quizCurrent++;
-  if (quizCurrent >= quizQuestions.length) {
-    showQuizResults();
-  } else {
-    renderQuizQuestion();
+    posterEl.dataset.movieIdx = '';
+    posterEl.textContent = '🎬';
+    openBtn.style.display = 'none';
+    fetchItunesJsonp(f[2], year).then(url => {
+      if (url && factsOrder[factPos] === fIdx) {
+        posterEl.innerHTML = `<img src="${url}" alt="" loading="lazy">`;
+      }
+    });
   }
 }
 
-function showQuizResults() {
-  document.getElementById('quiz-progress-fill').style.width = '100%';
-  document.getElementById('quiz-play-card').style.display = 'none';
-  document.getElementById('quiz-result-card').style.display = 'flex';
+function nextFact() {
+  factPos = (factPos + 1) % factsOrder.length;
+  renderCurrentFact();
+}
 
-  const ranks = t('qRanks');
-  const ratio = quizCorrectCount / Math.max(1, quizQuestions.length);
-  let rIdx = 0;
-  if (ratio >= 0.9) rIdx = 4;
-  else if (ratio >= 0.7) rIdx = 3;
-  else if (ratio >= 0.5) rIdx = 2;
-  else if (ratio >= 0.3) rIdx = 1;
+function prevFact() {
+  factPos = (factPos - 1 + factsOrder.length) % factsOrder.length;
+  renderCurrentFact();
+}
 
-  document.getElementById('q-res-trophy').textContent = ratio >= 0.7 ? '🏆' : (ratio >= 0.4 ? '🎬' : '🍿');
-  document.getElementById('q-res-rank').textContent = ranks[rIdx];
-  document.getElementById('q-res-score').textContent = quizScore + ' ' + t('qScore');
-  document.getElementById('q-res-summary').textContent = lang === 'en'
-    ? `${quizCorrectCount}/${quizQuestions.length} correct • Best streak: 🔥 ${quizMaxStreak} • High score: ${quizBest}`
-    : `${quizQuestions.length} soruda ${quizCorrectCount} doğru • En iyi seri: 🔥 ${quizMaxStreak} • Rekor: ${quizBest}`;
+function openCurrentFactMovie() {
+  if (!factsOrder.length) return;
+  const f = MOVIE_FACTS[factsOrder[factPos]];
+  if (f && f[0] >= 0 && MOVIES[f[0]]) {
+    openModal(f[0]);
+  }
 }
 
 /* ==================== LANGUAGE ==================== */
@@ -3044,13 +2635,12 @@ function applyLanguageUI() {
   document.getElementById('lbl-year-title').textContent = t('yearTitle');
   document.getElementById('lbl-filter-reset').textContent = t('reset');
   document.getElementById('lbl-filter-apply').textContent = t('apply');
-  document.getElementById('lbl-tab-quiz').textContent = t('tabQuiz');
-  document.getElementById('lbl-quiz-title').textContent = t('quizTitle');
-  document.getElementById('lbl-q-num').textContent = t('qNum');
-  document.getElementById('lbl-q-score').textContent = t('qScore');
-  document.getElementById('lbl-q-streak').textContent = t('qStreak');
-  document.getElementById('lbl-q-best').textContent = t('qBest');
-  document.getElementById('btn-quiz-replay').textContent = t('qReplay');
+  document.getElementById('lbl-tab-facts').textContent = t('tabFacts');
+  document.getElementById('lbl-facts-title').textContent = t('factsTitle');
+  document.getElementById('btn-fact-prev').textContent = t('factPrev');
+  document.getElementById('btn-fact-next').textContent = t('factNext');
+  document.getElementById('f-open-btn').textContent = t('factViewMovie');
+  if (activeView === 'facts') renderCurrentFact();
 
   updateFilterUI();
   if (activeView === 'mood') {
