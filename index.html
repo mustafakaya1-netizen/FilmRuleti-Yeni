@@ -302,6 +302,228 @@
     padding: 11px 16px;
   }
 
+
+  .btn-home-quiz {
+    width: 100%;
+    max-width: 310px;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0.08) 100%);
+    color: #ecfdf5;
+    padding: 15px 16px;
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.14);
+    transition: transform 0.12s, border-color 0.15s, background 0.15s;
+  }
+  .btn-home-quiz:active {
+    transform: scale(0.97);
+    border-color: var(--green);
+  }
+  .btn-home-quiz .quiz-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* Quiz Screen */
+  .quiz-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .quiz-stat {
+    background: var(--card);
+    border: 1px solid #262c3b;
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .quiz-stat-val {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent-light);
+  }
+  .quiz-stat-lbl {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .quiz-progress-wrap {
+    height: 7px;
+    background: var(--surface);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.3s ease;
+  }
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid #262c3b;
+    border-radius: 20px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+  }
+  .quiz-cat-badge {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--accent-light);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .quiz-poster {
+    width: 124px;
+    height: 184px;
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+  }
+  .quiz-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .quiz-question {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--text);
+  }
+  .quiz-quote {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d1d5db;
+    width: 100%;
+  }
+  .quiz-options {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .quiz-opt-btn {
+    width: 100%;
+    border: 1.5px solid #2e3444;
+    background: var(--surface);
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 13px;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .quiz-opt-btn:active:not(:disabled) { transform: scale(0.98); }
+  .quiz-opt-btn:disabled { cursor: default; }
+  .quiz-opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #161922;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .quiz-opt-btn.correct {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.2);
+    color: #ecfdf5;
+  }
+  .quiz-opt-btn.correct .quiz-opt-key {
+    background: var(--green);
+    color: #052e1e;
+  }
+  .quiz-opt-btn.wrong {
+    border-color: var(--red);
+    background: rgba(239, 68, 68, 0.2);
+    color: #fef2f2;
+  }
+  .quiz-opt-btn.wrong .quiz-opt-key {
+    background: var(--red);
+    color: #fff;
+  }
+  .quiz-feedback {
+    width: 100%;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    font-weight: 600;
+    display: none;
+  }
+  .quiz-feedback.ok {
+    display: block;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+  }
+  .quiz-feedback.err {
+    display: block;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+  }
+  .quiz-result-card {
+    background: var(--card);
+    border: 1px solid #262c3b;
+    border-radius: 22px;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .quiz-trophy { font-size: 54px; line-height: 1; }
+  .quiz-rank-pill {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1.5px solid var(--accent);
+    color: var(--accent-light);
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .quiz-final-score {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+
   /* Sub-screen top bar */
   .screen-bar {
     display: flex;
@@ -958,6 +1180,11 @@
         </button>
       </div>
 
+      <button class="btn-home-quiz" onclick="openQuizMode()">
+        <span class="quiz-icon">🏆</span>
+        <span id="lbl-tab-quiz">Bilgi Yarışması</span>
+      </button>
+
       <button class="btn-home-filter" id="btn-filter" onclick="openFilterModal()">
         <span class="filter-icon">⚙</span>
         <span id="lbl-filter">Filtre</span>
@@ -1025,6 +1252,58 @@
       <button class="danger-link" id="btn-delete-list" onclick="deleteActiveWatchlist()" style="display:none;">Listeyi Sil</button>
     </div>
     <div class="movie-list" id="wl-movie-list"></div>
+  </div>
+
+  <!-- VIEW 5: QUIZ GAME SCREEN -->
+  <div class="view" id="view-quiz">
+    <div class="screen-bar">
+      <button class="back-btn" onclick="goHome()">← <span class="lbl-back">Ana Ekran</span></button>
+      <span class="screen-title" id="lbl-quiz-title">Bilgi Yarışması</span>
+    </div>
+
+    <div class="quiz-stats-bar">
+      <div class="quiz-stat">
+        <div class="quiz-stat-val" id="q-st-num">1/10</div>
+        <div class="quiz-stat-lbl" id="lbl-q-num">Soru</div>
+      </div>
+      <div class="quiz-stat">
+        <div class="quiz-stat-val" id="q-st-score">0</div>
+        <div class="quiz-stat-lbl" id="lbl-q-score">Puan</div>
+      </div>
+      <div class="quiz-stat">
+        <div class="quiz-stat-val" id="q-st-streak">🔥 0</div>
+        <div class="quiz-stat-lbl" id="lbl-q-streak">Seri</div>
+      </div>
+      <div class="quiz-stat">
+        <div class="quiz-stat-val" id="q-st-best">0</div>
+        <div class="quiz-stat-lbl" id="lbl-q-best">Rekor</div>
+      </div>
+    </div>
+
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+    </div>
+
+    <div class="quiz-card" id="quiz-play-card">
+      <div class="quiz-cat-badge" id="q-cat-badge"></div>
+      <div class="quiz-poster" id="q-poster" style="display:none;"></div>
+      <p class="quiz-question" id="q-text"></p>
+      <div class="quiz-quote" id="q-quote" style="display:none;"></div>
+      <div class="quiz-options" id="q-options"></div>
+      <div class="quiz-feedback" id="q-feedback"></div>
+      <button class="action-btn" id="q-next-btn" onclick="nextQuizQuestion()" style="display:none;">Sonraki Soru →</button>
+    </div>
+
+    <div class="quiz-result-card" id="quiz-result-card" style="display:none;">
+      <div class="quiz-trophy" id="q-res-trophy">🏆</div>
+      <div class="quiz-rank-pill" id="q-res-rank"></div>
+      <div class="quiz-final-score" id="q-res-score">0</div>
+      <p class="sub" id="q-res-summary" style="margin:0;color:var(--muted);font-size:14px;"></p>
+      <div class="roulette-btn-row" style="margin-top:6px;">
+        <button class="secondary-btn" onclick="goHome()"><span class="lbl-back">Ana Ekran</span></button>
+        <button class="action-btn" id="btn-quiz-replay" onclick="startQuizGame()">Tekrar Oyna</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1149,7 +1428,25 @@ const I18N = {
     reset: 'Sıfırla',
     apply: 'Uygula',
     clear: 'Temizle',
-    filterPrefix: 'Filtre:'
+    filterPrefix: 'Filtre:',
+    tabQuiz: 'Bilgi Yarışması',
+    quizTitle: 'Sinema Bilgi Yarışması',
+    qNum: 'Soru',
+    qScore: 'Puan',
+    qStreak: 'Seri',
+    qBest: 'Rekor',
+    qNext: 'Sonraki Soru →',
+    qFinish: 'Sonucu Gör →',
+    qReplay: 'Tekrar Oyna',
+    qCatDirector: '🎬 Yönetmen',
+    qCatActorMovie: '🌟 Oyuncu & Film',
+    qCatMovieActor: '🎭 Kadro',
+    qCatRating: '⭐ IMDb Düellosu',
+    qCatYear: '📅 Vizyon Yılı',
+    qCatPoster: '🖼️ Afişten Bil',
+    qCorrect: 'Doğru!',
+    qWrong: 'Yanlış! Doğru cevap:',
+    qRanks: ['Patlamış Mısır Çaylağı', 'Hafta Sonu İzleyicisi', 'Sinefil', 'Oscar Jürisi', 'Sinema Efsanesi']
   },
   en: {
     langToggle: 'TR',
@@ -1200,7 +1497,25 @@ const I18N = {
     reset: 'Reset',
     apply: 'Apply',
     clear: 'Clear',
-    filterPrefix: 'Filter:'
+    filterPrefix: 'Filter:',
+    tabQuiz: 'Movie Trivia',
+    quizTitle: 'Movie Trivia Quiz',
+    qNum: 'Question',
+    qScore: 'Score',
+    qStreak: 'Streak',
+    qBest: 'Best',
+    qNext: 'Next Question →',
+    qFinish: 'See Results →',
+    qReplay: 'Play Again',
+    qCatDirector: '🎬 Director',
+    qCatActorMovie: '🌟 Actor & Movie',
+    qCatMovieActor: '🎭 Cast',
+    qCatRating: '⭐ IMDb Duel',
+    qCatYear: '📅 Release Year',
+    qCatPoster: '🖼️ Guess the Poster',
+    qCorrect: 'Correct!',
+    qWrong: 'Wrong! Correct answer:',
+    qRanks: ['Popcorn Rookie', 'Casual Viewer', 'Cinephile', 'Oscar Judge', 'Cinema Legend']
   }
 };
 
@@ -1524,7 +1839,27 @@ function clearReelTimers() {
   reelTimers = [];
 }
 
-function switchView(viewName) {
+let isHandlingPopState = false;
+
+function openModalWithHistory(id) {
+  const el = document.getElementById(id);
+  if (!el || el.classList.contains('open')) return;
+  el.classList.add('open');
+  try {
+    history.pushState({ appState: 'modal', modalId: id }, '');
+  } catch (e) {}
+}
+
+function closeModalWithHistory(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.classList.contains('open')) return;
+  el.classList.remove('open');
+  if (!isHandlingPopState && history.state && history.state.appState === 'modal' && history.state.modalId === id) {
+    try { history.back(); } catch (e) {}
+  }
+}
+
+function switchView(viewName, fromPopState = false) {
   clearReelTimers();
   activeView = viewName;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1538,14 +1873,51 @@ function switchView(viewName) {
     document.getElementById('view-browse').classList.add('active');
   } else if (viewName === 'watchlist') {
     document.getElementById('view-watchlist').classList.add('active');
+  } else if (viewName === 'quiz') {
+    document.getElementById('view-quiz').classList.add('active');
   }
+
+  if (!fromPopState && viewName !== 'home') {
+    try {
+      if (!history.state || history.state.appState !== 'view') {
+        history.pushState({ appState: 'view', view: viewName }, '');
+      } else {
+        history.replaceState({ appState: 'view', view: viewName }, '');
+      }
+    } catch (e) {}
+  }
+
   updateFilterUI();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function goHome() {
-  switchView('home');
+  if (activeView === 'home') return;
+  if (history.state && history.state.appState === 'view') {
+    try {
+      history.back();
+      return;
+    } catch (e) {}
+  }
+  switchView('home', true);
 }
+
+window.addEventListener('popstate', () => {
+  isHandlingPopState = true;
+  const modalOrder = ['list-picker-modal', 'new-list-modal', 'filter-modal', 'modal'];
+  for (const mid of modalOrder) {
+    const el = document.getElementById(mid);
+    if (el && el.classList.contains('open')) {
+      el.classList.remove('open');
+      isHandlingPopState = false;
+      return;
+    }
+  }
+  if (activeView !== 'home') {
+    switchView('home', true);
+  }
+  isHandlingPopState = false;
+});
 
 /* ==================== FILTERS ==================== */
 function passesUserFilters(m) {
@@ -1605,11 +1977,11 @@ function openFilterModal() {
   draftMinRating = filterMinRating;
   draftYear = filterYear;
   renderFilterChips();
-  document.getElementById('filter-modal').classList.add('open');
+  openModalWithHistory('filter-modal');
 }
 
 function closeFilterModal() {
-  document.getElementById('filter-modal').classList.remove('open');
+  closeModalWithHistory('filter-modal');
 }
 
 function resetFilters(applyImmediately) {
@@ -1992,12 +2364,12 @@ function renderWatchlistView() {
 function openNewListModal() {
   const inp = document.getElementById('new-list-name-input');
   inp.value = '';
-  document.getElementById('new-list-modal').classList.add('open');
+  openModalWithHistory('new-list-modal');
   setTimeout(() => inp.focus(), 100);
 }
 
 function closeNewListModal() {
-  document.getElementById('new-list-modal').classList.remove('open');
+  closeModalWithHistory('new-list-modal');
 }
 
 function createWatchlist(name) {
@@ -2037,11 +2409,11 @@ function openListPickerModal() {
   if (activeMovieIdx === null) return;
   document.getElementById('picker-new-list-input').value = '';
   renderListPickerItems();
-  document.getElementById('list-picker-modal').classList.add('open');
+  openModalWithHistory('list-picker-modal');
 }
 
 function closeListPickerModal() {
-  document.getElementById('list-picker-modal').classList.remove('open');
+  closeModalWithHistory('list-picker-modal');
 }
 
 function renderListPickerItems() {
@@ -2213,7 +2585,7 @@ async function openModal(movieIdx) {
   const rawOverview = m[7] || '';
 
   updateWatchButton();
-  document.getElementById('modal').classList.add('open');
+  openModalWithHistory('modal');
 
   if (!rawOverview) {
     ovEl.classList.remove('translating');
@@ -2286,13 +2658,356 @@ function updateWatchButton() {
 }
 
 function closeModal() {
-  document.getElementById('modal').classList.remove('open');
+  closeModalWithHistory('modal');
 }
 
 function closeModalOnBackdrop(e, id) {
   if (e.target.id === id) {
-    document.getElementById(id).classList.remove('open');
+    closeModalWithHistory(id);
   }
+}
+
+
+/* ==================== MOVIE TRIVIA QUIZ GAME ==================== */
+const QUIZ_BEST_KEY = 'film_ruleti_quiz_best_v1';
+const QUIZ_TOTAL_Q = 10;
+let quizBest = loadQuizBest();
+let quizQuestions = [];
+let quizCurrent = 0;
+let quizScore = 0;
+let quizStreak = 0;
+let quizMaxStreak = 0;
+let quizCorrectCount = 0;
+let quizAnswered = false;
+
+function loadQuizBest() {
+  try { return parseInt(localStorage.getItem(QUIZ_BEST_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+}
+function saveQuizBest(val) {
+  quizBest = val;
+  try { localStorage.setItem(QUIZ_BEST_KEY, String(val)); } catch (e) {}
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function openQuizMode() {
+  switchView('quiz');
+  startQuizGame();
+}
+
+function buildQuizPools() {
+  const withDir = [];
+  const withCast = [];
+  const withPoster = [];
+  const ratingPool = [];
+  for (let i = 0; i < MOVIES.length; i++) {
+    const m = MOVIES[i];
+    if (m[3] >= 1200) {
+      if (m[5]) withDir.push(i);
+      if (m[6]) withCast.push(i);
+      if (m[8]) withPoster.push(i);
+      if (m[2] >= 5.0) ratingPool.push(i);
+    }
+  }
+  return { withDir, withCast, withPoster, ratingPool };
+}
+
+function generateQuizQuestions() {
+  const { withDir, withCast, withPoster, ratingPool } = buildQuizPools();
+  const allDirectors = Array.from(new Set(withDir.map(i => MOVIES[i][5]).filter(Boolean)));
+  const allActors = Array.from(new Set(
+    withCast.flatMap(i => MOVIES[i][6].split(',').map(s => s.trim())).filter(Boolean)
+  ));
+
+  const types = shuffleArr(['director', 'actorMovie', 'movieActor', 'rating', 'year', 'poster', 'director', 'actorMovie', 'rating', 'poster']);
+  const usedMovieIdx = new Set();
+  const qs = [];
+
+  for (const qType of types) {
+    if (qType === 'director' && withDir.length >= 10) {
+      let idx = withDir[Math.floor(Math.random() * withDir.length)];
+      let tries = 0;
+      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withDir[Math.floor(Math.random() * withDir.length)];
+      usedMovieIdx.add(idx);
+      const m = MOVIES[idx];
+      const correct = m[5];
+      const distractors = new Set();
+      while (distractors.size < 3) {
+        const d = allDirectors[Math.floor(Math.random() * allDirectors.length)];
+        if (d !== correct) distractors.add(d);
+      }
+      const options = shuffleArr([correct, ...distractors]);
+      qs.push({
+        type: 'director',
+        catKey: 'qCatDirector',
+        poster: m[8] ? ('https://image.tmdb.org/t/p/w500' + m[8]) : '',
+        textTr: `"${m[0]}" (${m[1]}) filminin yönetmeni kimdir?`,
+        textEn: `Who directed "${m[0]}" (${m[1]})?`,
+        options,
+        correctIdx: options.indexOf(correct),
+        factTr: `${m[0]} (${m[1]}), ${correct} tarafından yönetildi (★ ${m[2]}).`,
+        factEn: `${m[0]} (${m[1]}) was directed by ${correct} (★ ${m[2]}).`
+      });
+    } else if (qType === 'actorMovie' && withCast.length >= 10) {
+      let idx = withCast[Math.floor(Math.random() * withCast.length)];
+      let tries = 0;
+      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withCast[Math.floor(Math.random() * withCast.length)];
+      usedMovieIdx.add(idx);
+      const m = MOVIES[idx];
+      const actors = m[6].split(',').map(s => s.trim()).filter(Boolean);
+      const actor = actors[0];
+      const correct = m[0];
+      const distractors = new Set();
+      let dtries = 0;
+      while (distractors.size < 3 && dtries++ < 80) {
+        const oIdx = withCast[Math.floor(Math.random() * withCast.length)];
+        const om = MOVIES[oIdx];
+        if (om[0] !== correct && !om[6].includes(actor)) {
+          distractors.add(om[0]);
+        }
+      }
+      const options = shuffleArr([correct, ...distractors]);
+      qs.push({
+        type: 'actorMovie',
+        catKey: 'qCatActorMovie',
+        poster: '',
+        textTr: `${actor} aşağıdaki filmlerden hangisinde rol almıştır?`,
+        textEn: `Which of the following movies stars ${actor}?`,
+        options,
+        correctIdx: options.indexOf(correct),
+        factTr: `${actor}, ${m[1]} yapımı "${m[0]}" filminde rol aldı.`,
+        factEn: `${actor} starred in "${m[0]}" (${m[1]}).`
+      });
+    } else if (qType === 'movieActor' && withCast.length >= 10) {
+      let idx = withCast[Math.floor(Math.random() * withCast.length)];
+      let tries = 0;
+      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withCast[Math.floor(Math.random() * withCast.length)];
+      usedMovieIdx.add(idx);
+      const m = MOVIES[idx];
+      const actors = m[6].split(',').map(s => s.trim()).filter(Boolean);
+      const correct = actors[0];
+      const distractors = new Set();
+      while (distractors.size < 3) {
+        const a = allActors[Math.floor(Math.random() * allActors.length)];
+        if (!actors.includes(a)) distractors.add(a);
+      }
+      const options = shuffleArr([correct, ...distractors]);
+      qs.push({
+        type: 'movieActor',
+        catKey: 'qCatMovieActor',
+        poster: m[8] ? ('https://image.tmdb.org/t/p/w500' + m[8]) : '',
+        textTr: `Aşağıdaki oyunculardan hangisi "${m[0]}" (${m[1]}) filminde oynamıştır?`,
+        textEn: `Which actor starred in "${m[0]}" (${m[1]})?`,
+        options,
+        correctIdx: options.indexOf(correct),
+        factTr: `"${m[0]}" oyuncu kadrosu: ${m[6]}.`,
+        factEn: `Cast of "${m[0]}": ${m[6]}.`
+      });
+    } else if (qType === 'rating' && ratingPool.length >= 20) {
+      const picked = [];
+      let tries = 0;
+      while (picked.length < 4 && tries++ < 150) {
+        const cand = ratingPool[Math.floor(Math.random() * ratingPool.length)];
+        const cm = MOVIES[cand];
+        if (picked.some(p => Math.abs(MOVIES[p][2] - cm[2]) < 0.4 || MOVIES[p][0] === cm[0])) continue;
+        picked.push(cand);
+      }
+      if (picked.length === 4) {
+        let bestIdx = picked[0];
+        for (const p of picked) if (MOVIES[p][2] > MOVIES[bestIdx][2]) bestIdx = p;
+        const options = picked.map(p => `${MOVIES[p][0]} (${MOVIES[p][1]})`);
+        const correctIdx = picked.indexOf(bestIdx);
+        const bm = MOVIES[bestIdx];
+        qs.push({
+          type: 'rating',
+          catKey: 'qCatRating',
+          poster: '',
+          textTr: `Aşağıdaki filmlerden hangisinin puanı en yüksektir?`,
+          textEn: `Which of these movies has the highest rating?`,
+          options,
+          correctIdx,
+          factTr: `"${bm[0]}" ★ ${bm[2].toFixed(1)} puanla en yüksek puana sahip!`,
+          factEn: `"${bm[0]}" leads with ★ ${bm[2].toFixed(1)}!`
+        });
+      }
+    } else if (qType === 'year' && withPoster.length >= 10) {
+      let idx = withPoster[Math.floor(Math.random() * withPoster.length)];
+      let tries = 0;
+      while ((usedMovieIdx.has(idx) || !MOVIES[idx][1]) && tries++ < 30) idx = withPoster[Math.floor(Math.random() * withPoster.length)];
+      usedMovieIdx.add(idx);
+      const m = MOVIES[idx];
+      const y = parseInt(m[1], 10);
+      const offsets = shuffleArr([-5, -3, -2, 2, 3, 5]).filter(o => y + o <= 2026 && y + o >= 1970).slice(0, 3);
+      const options = shuffleArr([String(y), ...offsets.map(o => String(y + o))]);
+      qs.push({
+        type: 'year',
+        catKey: 'qCatYear',
+        poster: m[8] ? ('https://image.tmdb.org/t/p/w500' + m[8]) : '',
+        textTr: `"${m[0]}" hangi yılda vizyona girmiştir?`,
+        textEn: `In what year was "${m[0]}" released?`,
+        options,
+        correctIdx: options.indexOf(String(y)),
+        factTr: `"${m[0]}" ${y} yılında vizyona girdi (★ ${m[2]}).`,
+        factEn: `"${m[0]}" was released in ${y} (★ ${m[2]}).`
+      });
+    } else if (qType === 'poster' && withPoster.length >= 10) {
+      let idx = withPoster[Math.floor(Math.random() * withPoster.length)];
+      let tries = 0;
+      while (usedMovieIdx.has(idx) && tries++ < 30) idx = withPoster[Math.floor(Math.random() * withPoster.length)];
+      usedMovieIdx.add(idx);
+      const m = MOVIES[idx];
+      const correct = m[0];
+      const distractors = new Set();
+      while (distractors.size < 3) {
+        const o = MOVIES[withPoster[Math.floor(Math.random() * withPoster.length)]];
+        if (o[0] !== correct) distractors.add(o[0]);
+      }
+      const options = shuffleArr([correct, ...distractors]);
+      qs.push({
+        type: 'poster',
+        catKey: 'qCatPoster',
+        poster: 'https://image.tmdb.org/t/p/w500' + m[8],
+        textTr: `Bu afiş hangi filme aittir?`,
+        textEn: `Which movie does this poster belong to?`,
+        options,
+        correctIdx: options.indexOf(correct),
+        factTr: `Bu afiş ${m[1]} yapımı "${m[0]}" filmine ait (★ ${m[2]}).`,
+        factEn: `This poster is from "${m[0]}" (${m[1]}, ★ ${m[2]}).`
+      });
+    }
+  }
+  return qs.slice(0, QUIZ_TOTAL_Q);
+}
+
+function startQuizGame() {
+  quizQuestions = generateQuizQuestions();
+  quizCurrent = 0;
+  quizScore = 0;
+  quizStreak = 0;
+  quizMaxStreak = 0;
+  quizCorrectCount = 0;
+  quizAnswered = false;
+  document.getElementById('quiz-play-card').style.display = 'flex';
+  document.getElementById('quiz-result-card').style.display = 'none';
+  renderQuizQuestion();
+}
+
+function updateQuizStatsUI() {
+  document.getElementById('q-st-num').textContent = `${Math.min(quizCurrent + 1, quizQuestions.length)}/${quizQuestions.length}`;
+  document.getElementById('q-st-score').textContent = quizScore;
+  document.getElementById('q-st-streak').textContent = `🔥 ${quizStreak}`;
+  document.getElementById('q-st-best').textContent = quizBest;
+  const pct = (quizCurrent / Math.max(1, quizQuestions.length)) * 100;
+  document.getElementById('quiz-progress-fill').style.width = pct + '%';
+}
+
+function renderQuizQuestion() {
+  quizAnswered = false;
+  updateQuizStatsUI();
+  const q = quizQuestions[quizCurrent];
+  if (!q) { showQuizResults(); return; }
+
+  document.getElementById('q-cat-badge').textContent = t(q.catKey);
+  const posterEl = document.getElementById('q-poster');
+  if (q.poster) {
+    posterEl.style.display = 'flex';
+    posterEl.innerHTML = `<img src="${q.poster}" alt="">`;
+  } else {
+    posterEl.style.display = 'none';
+    posterEl.innerHTML = '';
+  }
+
+  document.getElementById('q-text').textContent = lang === 'en' ? q.textEn : q.textTr;
+  document.getElementById('q-quote').style.display = 'none';
+
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'quiz-feedback';
+  fb.textContent = '';
+
+  const nextBtn = document.getElementById('q-next-btn');
+  nextBtn.style.display = 'none';
+
+  const optsWrap = document.getElementById('q-options');
+  optsWrap.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt-btn';
+    btn.innerHTML = `<span class="quiz-opt-key">${letters[idx]}</span><span>${escapeHtml(opt)}</span>`;
+    btn.onclick = () => selectQuizAnswer(idx);
+    optsWrap.appendChild(btn);
+  });
+}
+
+function selectQuizAnswer(chosenIdx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizCurrent];
+  const btns = document.querySelectorAll('#q-options .quiz-opt-btn');
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('q-feedback');
+  const fact = lang === 'en' ? q.factEn : q.factTr;
+
+  if (chosenIdx === q.correctIdx) {
+    btns[chosenIdx].classList.add('correct');
+    quizStreak++;
+    quizCorrectCount++;
+    if (quizStreak > quizMaxStreak) quizMaxStreak = quizStreak;
+    const pts = 100 + (quizStreak > 1 ? (quizStreak - 1) * 20 : 0);
+    quizScore += pts;
+    if (quizScore > quizBest) saveQuizBest(quizScore);
+    fb.className = 'quiz-feedback ok';
+    fb.textContent = `✓ ${t('qCorrect')} (+${pts}) ${fact}`;
+  } else {
+    btns[chosenIdx].classList.add('wrong');
+    if (btns[q.correctIdx]) btns[q.correctIdx].classList.add('correct');
+    quizStreak = 0;
+    fb.className = 'quiz-feedback err';
+    fb.textContent = `✗ ${t('qWrong')} ${q.options[q.correctIdx]}. ${fact}`;
+  }
+
+  updateQuizStatsUI();
+  const nextBtn = document.getElementById('q-next-btn');
+  nextBtn.textContent = quizCurrent + 1 >= quizQuestions.length ? t('qFinish') : t('qNext');
+  nextBtn.style.display = 'block';
+}
+
+function nextQuizQuestion() {
+  quizCurrent++;
+  if (quizCurrent >= quizQuestions.length) {
+    showQuizResults();
+  } else {
+    renderQuizQuestion();
+  }
+}
+
+function showQuizResults() {
+  document.getElementById('quiz-progress-fill').style.width = '100%';
+  document.getElementById('quiz-play-card').style.display = 'none';
+  document.getElementById('quiz-result-card').style.display = 'flex';
+
+  const ranks = t('qRanks');
+  const ratio = quizCorrectCount / Math.max(1, quizQuestions.length);
+  let rIdx = 0;
+  if (ratio >= 0.9) rIdx = 4;
+  else if (ratio >= 0.7) rIdx = 3;
+  else if (ratio >= 0.5) rIdx = 2;
+  else if (ratio >= 0.3) rIdx = 1;
+
+  document.getElementById('q-res-trophy').textContent = ratio >= 0.7 ? '🏆' : (ratio >= 0.4 ? '🎬' : '🍿');
+  document.getElementById('q-res-rank').textContent = ranks[rIdx];
+  document.getElementById('q-res-score').textContent = quizScore + ' ' + t('qScore');
+  document.getElementById('q-res-summary').textContent = lang === 'en'
+    ? `${quizCorrectCount}/${quizQuestions.length} correct • Best streak: 🔥 ${quizMaxStreak} • High score: ${quizBest}`
+    : `${quizQuestions.length} soruda ${quizCorrectCount} doğru • En iyi seri: 🔥 ${quizMaxStreak} • Rekor: ${quizBest}`;
 }
 
 /* ==================== LANGUAGE ==================== */
@@ -2329,6 +3044,13 @@ function applyLanguageUI() {
   document.getElementById('lbl-year-title').textContent = t('yearTitle');
   document.getElementById('lbl-filter-reset').textContent = t('reset');
   document.getElementById('lbl-filter-apply').textContent = t('apply');
+  document.getElementById('lbl-tab-quiz').textContent = t('tabQuiz');
+  document.getElementById('lbl-quiz-title').textContent = t('quizTitle');
+  document.getElementById('lbl-q-num').textContent = t('qNum');
+  document.getElementById('lbl-q-score').textContent = t('qScore');
+  document.getElementById('lbl-q-streak').textContent = t('qStreak');
+  document.getElementById('lbl-q-best').textContent = t('qBest');
+  document.getElementById('btn-quiz-replay').textContent = t('qReplay');
 
   updateFilterUI();
   if (activeView === 'mood') {
@@ -2381,6 +3103,7 @@ document.getElementById('new-list-name-input').addEventListener('keydown', e => 
   if (e.key === 'Enter') saveNewListFromModal();
 });
 
+try { history.replaceState({ appState: 'home' }, ''); } catch (e) {}
 updateWatchlistBadge();
 applyLanguageUI();
 </script>
